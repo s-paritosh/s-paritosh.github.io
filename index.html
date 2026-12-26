@@ -4,26 +4,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Portfolio of Paritosh Sharma — Brand Implementation across 500+ dealership sites, Project Design, and Digital Illustration.">
-<title>Paritosh Sharma | Brand Implementation & Project Design</title>
+<title>Paritosh Sharma | Project &amp; Design Executive</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="canonical" href="https://s-paritosh.github.io/">
 <meta name="theme-color" content="#F4F7F5" id="meta-theme-color">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://s-paritosh.github.io/">
-<meta property="og:title" content="Paritosh Sharma | Brand Implementation & Project Design">
+<meta property="og:title" content="Paritosh Sharma | Project &amp; Design Executive">
 <meta property="og:description" content="Portfolio of Paritosh Sharma featuring selected work across brand implementation, production artwork, and project coordination.">
 <meta property="og:image" content="https://s-paritosh.github.io/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Paritosh Sharma | Brand Implementation & Project Design">
+<meta name="twitter:title" content="Paritosh Sharma | Project &amp; Design Executive">
 <meta name="twitter:description" content="Portfolio of Paritosh Sharma featuring selected work across brand implementation, production artwork, and project coordination.">
 <meta name="twitter:image" content="https://s-paritosh.github.io/og-image.jpg">
-<meta name="twitter:image:alt" content="Paritosh Sharma — Brand Implementation & Project Design portfolio">
+<meta name="twitter:image:alt" content="Paritosh Sharma — Project &amp; Design Executive portfolio">
 <meta name="robots" content="index, follow, noai, noimageai">
 
 <script>
 (function() {
+    document.documentElement.classList.add('js');
     var hashes = ['#selected-work', '#about-sec', '#case-study-sec', '#career-sec', '#connect-sec'];
     if (hashes.indexOf(window.location.hash) !== -1) {
         document.documentElement.setAttribute('data-view-mode', 'designer');
@@ -65,12 +66,13 @@
     --bg-card-hover: rgba(255, 255, 255, 0.97);
     --surface-subtle: rgba(230, 240, 236, 0.5);
     --pill-sage: #E6F0EC;
+    --pill-aqua: #E2F2F2;
     --img-bg: rgba(35, 93, 108, 0.05);
 
     --bg-grad-1: rgba(226, 239, 233, 0.95);
-    --bg-grad-2: rgba(225, 236, 244, 0.95);
+    --bg-grad-2: rgba(133, 206, 209, 0.24);
     --bg-grad-3: rgba(218, 234, 228, 0.88);
-    --bg-grad-4: rgba(229, 239, 245, 0.92);
+    --bg-grad-4: rgba(216, 238, 237, 0.90);
 
     --text-heading: #090D16;
     --text-li: #232E3C;
@@ -80,6 +82,7 @@
     --accent: #235D6C;
     --accent-sage: #2C6A5B;
     --accent-hover: #163E47;
+    --accent-aqua: #85CED1;
     --btn-primary-text: #FFFFFF;
 
     --border: rgba(35, 93, 108, 0.14);
@@ -154,6 +157,31 @@ body::before {
     border: 0;
 }
 
+.skip-link {
+    position: fixed;
+    top: -100px;
+    left: 16px;
+    z-index: 10000;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--btn-primary-text);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(16, 29, 27, 0.16);
+    transition: top 0.2s ease;
+}
+
+.skip-link:focus-visible {
+    top: 16px;
+}
+
+[tabindex="-1"]:focus {
+    outline: none;
+}
+
 .top-blur {
     position: fixed;
     top: 0;
@@ -189,7 +217,7 @@ html[data-view-mode="designer"] #petal-canvas {
     visibility: visible;
 }
 
-.reveal-on-scroll {
+html.js .reveal-on-scroll {
     opacity: 0;
     filter: blur(8px);
     transform: translateY(18px);
@@ -201,10 +229,14 @@ html[data-view-mode="designer"] #petal-canvas {
     will-change: opacity, filter, transform;
 }
 
-.reveal-on-scroll.is-visible {
+html.js .reveal-on-scroll.is-visible {
     opacity: 1;
     filter: blur(0);
     transform: translateY(0);
+}
+
+html.js .reveal-on-scroll.reveal-done {
+    will-change: auto;
 }
 
 .yinyee-loader {
@@ -214,7 +246,7 @@ html[data-view-mode="designer"] #petal-canvas {
     background-color: #F4F7F5;
     background-image:
         radial-gradient(circle at 18% 22%, rgba(226, 239, 233, 0.95) 0%, transparent 55%),
-        radial-gradient(circle at 82% 78%, rgba(225, 236, 244, 0.95) 0%, transparent 55%);
+        radial-gradient(circle at 82% 78%, rgba(216, 238, 237, 0.95) 0%, transparent 55%);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -234,9 +266,15 @@ html[data-view-mode="designer"] #petal-canvas {
     background-color: rgba(244, 247, 245, 0.76);
     background-image:
         radial-gradient(circle at 18% 22%, rgba(226, 239, 233, 0.85) 0%, transparent 55%),
-        radial-gradient(circle at 82% 78%, rgba(225, 236, 244, 0.85) 0%, transparent 55%);
+        radial-gradient(circle at 82% 78%, rgba(216, 238, 237, 0.85) 0%, transparent 55%);
     backdrop-filter: blur(28px) saturate(135%);
     -webkit-backdrop-filter: blur(28px) saturate(135%);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+    .yinyee-loader.glass-return {
+        background-color: rgba(244, 247, 245, 0.96);
+    }
 }
 
 .yinyee-loader.is-active {
@@ -255,6 +293,98 @@ html[data-view-mode="designer"] #petal-canvas {
     opacity: 0;
     transform: scale(1.012);
     filter: blur(8px);
+}
+
+#petal-canvas.is-gust {
+    z-index: 10000;
+    opacity: 1;
+    visibility: visible;
+    transition: none;
+}
+
+.yinyee-loader.aqua-gust {
+    background-color: transparent;
+    background-image: linear-gradient(
+        115deg,
+        rgba(133, 206, 209, 0.22) 0%,
+        rgba(222, 244, 245, 0.34) 45%,
+        rgba(133, 206, 209, 0.28) 100%
+    );
+    backdrop-filter: blur(18px) saturate(110%);
+    -webkit-backdrop-filter: blur(18px) saturate(110%);
+    padding: 0;
+    transition: none;
+    pointer-events: none;
+}
+
+.yinyee-loader.aqua-gust .loader-top-bar,
+.yinyee-loader.aqua-gust .loader-center,
+.yinyee-loader.aqua-gust .loader-bottom-bar {
+    display: none;
+}
+
+.yinyee-loader.aqua-gust.is-active {
+    opacity: 0;
+    visibility: visible;
+    pointer-events: all;
+    animation: aquaGustVeil 1850ms cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+@keyframes aquaGustVeil {
+    0%   { opacity: 0; }
+    34%  { opacity: 0.95; }
+    54%  { opacity: 0.90; }
+    100% { opacity: 0; }
+}
+
+#minimal-mode-view.gust-out {
+    animation: cvGustOut 780ms cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+    will-change: filter, opacity;
+}
+
+#designer-mode-view.gust-in {
+    animation: designerGustIn 1080ms var(--ease-curve) forwards;
+    will-change: filter, opacity, transform;
+}
+
+@keyframes cvGustOut {
+    0%   { opacity: 1; filter: blur(0px); }
+    55%  { opacity: 0.62; filter: blur(6px); }
+    100% { opacity: 0.06; filter: blur(15px); }
+}
+
+@keyframes designerGustIn {
+    0%   { opacity: 0; filter: blur(15px); transform: translateY(8px); }
+    48%  { opacity: 0.70; filter: blur(5px); transform: translateY(2px); }
+    100% { opacity: 1; filter: blur(0px); transform: translateY(0); }
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+    .yinyee-loader.aqua-gust {
+        background-image: linear-gradient(
+            115deg,
+            rgba(133, 206, 209, 0.42) 0%,
+            rgba(222, 244, 245, 0.56) 45%,
+            rgba(133, 206, 209, 0.48) 100%
+        );
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .yinyee-loader.aqua-gust {
+        backdrop-filter: blur(12px) saturate(108%);
+        -webkit-backdrop-filter: blur(12px) saturate(108%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #minimal-mode-view.gust-out,
+    #designer-mode-view.gust-in,
+    .yinyee-loader.aqua-gust.is-active {
+        animation: none !important;
+        filter: none !important;
+        transform: none !important;
+    }
 }
 
 .loader-top-bar,
@@ -324,7 +454,7 @@ html[data-view-mode="designer"] #petal-canvas {
 .loader-fill {
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, var(--accent-sage), var(--accent));
+    background: linear-gradient(90deg, var(--accent-sage), var(--accent), var(--accent-aqua));
     transition: width 0.05s linear;
 }
 
@@ -374,10 +504,12 @@ html[data-view-mode="designer"] #minimal-mode-view {
     animation: cvReveal 1.1s var(--ease-curve) both;
 }
 
-.cv:hover {
-    transform: translateY(-3px);
-    border-color: var(--border-strong);
-    box-shadow: 0 35px 70px rgba(16, 29, 27, 0.07), 0 12px 30px rgba(35, 93, 108, 0.04);
+@media (hover: hover) and (pointer: fine) {
+    .cv:hover {
+        transform: translateY(-3px);
+        border-color: var(--border-strong);
+        box-shadow: 0 35px 70px rgba(16, 29, 27, 0.07), 0 12px 30px rgba(35, 93, 108, 0.04);
+    }
 }
 
 @keyframes cvReveal {
@@ -445,13 +577,15 @@ html[data-view-mode="designer"] #minimal-mode-view {
     transition: transform var(--transition-quick);
 }
 
-.cv .contact-item a:hover {
-    color: var(--accent);
-}
+@media (hover: hover) and (pointer: fine) {
+    .cv .contact-item a:hover {
+        color: var(--accent);
+    }
 
-.cv .contact-item a:hover::after {
-    transform: scaleX(1);
-    transform-origin: left;
+    .cv .contact-item a:hover::after {
+        transform: scaleX(1);
+        transform-origin: left;
+    }
 }
 
 .action-buttons {
@@ -483,10 +617,12 @@ html[data-view-mode="designer"] #minimal-mode-view {
     border: 1px solid var(--accent);
 }
 
-.btn-primary:hover {
-    background: var(--accent-hover);
-    border-color: var(--accent-hover);
-    transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover {
+        background: var(--accent-hover);
+        border-color: var(--accent-hover);
+        transform: translateY(-2px);
+    }
 }
 
 .btn-secondary {
@@ -495,19 +631,22 @@ html[data-view-mode="designer"] #minimal-mode-view {
     border: 1px solid var(--border);
 }
 
-.btn-secondary:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+    .btn-secondary:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        transform: translateY(-2px);
+    }
 }
 
 .btn-living-work {
     position: relative;
-    background: linear-gradient(135deg, rgba(230, 240, 236, 0.78) 0%, rgba(229, 239, 245, 0.82) 100%);
+    background: linear-gradient(135deg, rgba(230, 240, 236, 0.78) 0%, rgba(133, 206, 209, 0.22) 55%, rgba(229, 239, 245, 0.82) 100%);
     color: var(--text-heading);
     border: 1px solid rgba(44, 106, 91, 0.34);
     padding: 10px 20px;
     isolation: isolate;
+    box-shadow: 0 4px 14px rgba(44, 106, 91, 0.09);
     animation: livingBulgeBody 3.4s var(--ease-curve) infinite;
 }
 
@@ -516,7 +655,7 @@ html[data-view-mode="designer"] #minimal-mode-view {
     position: absolute;
     inset: -3px;
     border-radius: 36px;
-    border: 1.5px solid rgba(44, 106, 91, 0.38);
+    border: 1.5px solid rgba(89, 156, 150, 0.36);
     pointer-events: none;
     z-index: -1;
     animation: livingAuraRing 3.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
@@ -527,9 +666,11 @@ html[data-view-mode="designer"] #minimal-mode-view {
     position: absolute;
     inset: 0;
     border-radius: 30px;
-    background: radial-gradient(circle at 22% 50%, rgba(44, 106, 91, 0.14), transparent 65%);
+    background: radial-gradient(circle at 22% 50%, rgba(133, 206, 209, 0.16), transparent 65%);
     pointer-events: none;
     z-index: -1;
+    opacity: 0.6;
+    animation: livingGlowPulse 3.4s var(--ease-curve) infinite;
 }
 
 .living-work-arrow {
@@ -541,11 +682,18 @@ html[data-view-mode="designer"] #minimal-mode-view {
 @keyframes livingBulgeBody {
     0%, 100% {
         transform: scale(1);
-        box-shadow: 0 4px 14px rgba(44, 106, 91, 0.09);
     }
     50% {
         transform: scale(1.032);
-        box-shadow: 0 8px 24px rgba(35, 93, 108, 0.16);
+    }
+}
+
+@keyframes livingGlowPulse {
+    0%, 100% {
+        opacity: 0.6;
+    }
+    50% {
+        opacity: 1;
     }
 }
 
@@ -569,17 +717,23 @@ html[data-view-mode="designer"] #minimal-mode-view {
     50%      { transform: translateX(3px); }
 }
 
-.btn-living-work:hover {
-    animation-play-state: paused;
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #FFFFFF;
-    transform: translateY(-2px) scale(1.03);
-    box-shadow: 0 12px 28px rgba(35, 93, 108, 0.22);
-}
+@media (hover: hover) and (pointer: fine) {
+    .btn-living-work:hover {
+        animation-play-state: paused;
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #FFFFFF;
+        transform: translateY(-2px) scale(1.03);
+        box-shadow: 0 12px 28px rgba(35, 93, 108, 0.22);
+    }
 
-.btn-living-work:hover .living-work-arrow {
-    transform: translateX(5px);
+    .btn-living-work:hover::after {
+        animation-play-state: paused;
+    }
+
+    .btn-living-work:hover .living-work-arrow {
+        transform: translateX(5px);
+    }
 }
 
 .divider {
@@ -598,8 +752,10 @@ html[data-view-mode="designer"] #minimal-mode-view {
     margin-bottom: 0;
 }
 
-.cv section:hover {
-    transform: translateX(4px);
+@media (hover: hover) and (pointer: fine) {
+    .cv section:hover {
+        transform: translateX(4px);
+    }
 }
 
 .section-title {
@@ -624,8 +780,10 @@ html[data-view-mode="designer"] #minimal-mode-view {
     transition: width var(--transition-base);
 }
 
-.cv section:hover .section-title::after {
-    width: 54px;
+@media (hover: hover) and (pointer: fine) {
+    .cv section:hover .section-title::after {
+        width: 54px;
+    }
 }
 
 .profile {
@@ -705,13 +863,15 @@ html[data-view-mode="designer"] #minimal-mode-view {
     print-color-adjust: exact;
 }
 
-.cv li:hover, .yy-clean-list li:hover {
-    transform: translateX(3px);
-    color: var(--text-heading);
-}
+@media (hover: hover) and (pointer: fine) {
+    .cv li:hover, .yy-clean-list li:hover {
+        transform: translateX(3px);
+        color: var(--text-heading);
+    }
 
-.cv li:hover::before, .yy-clean-list li:hover::before {
-    transform: scale(1.4);
+    .cv li:hover::before, .yy-clean-list li:hover::before {
+        transform: scale(1.4);
+    }
 }
 
 .two-column {
@@ -782,25 +942,73 @@ html[data-view-mode="designer"] #minimal-mode-view {
 .yy-brand {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 0.42em;
+    padding: 6px 0;
+    position: relative;
     text-decoration: none;
     color: var(--text-heading);
-    font-family: var(--font-head);
-    font-size: clamp(12px, 1.2vw, 13px);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-family: var(--font-serif);
+    font-size: clamp(19px, 1.9vw, 22px);
+    font-weight: 400;
+    letter-spacing: -0.01em;
     white-space: nowrap;
     flex-shrink: 0;
     cursor: pointer;
+    transition: color 0.25s ease;
 }
 
-.yy-brand-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--accent-sage);
-    box-shadow: 0 0 0 3px rgba(44, 106, 91, 0.16);
+.yy-brand-surname {
+    font-weight: 400;
+    font-style: italic;
+    color: var(--accent-aqua);
+    transition: color 0.25s ease;
+}
+
+@media screen and (max-width: 640px) {
+    .yy-brand-surname {
+        display: none;
+    }
+}
+
+.yy-brand::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1.5px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s var(--ease-curve);
+}
+
+.yy-brand:focus-visible {
+    color: var(--accent);
+}
+
+.yy-brand:focus-visible .yy-brand-surname {
+    color: var(--accent);
+}
+
+.yy-brand:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .yy-brand:hover {
+        color: var(--accent);
+    }
+
+    .yy-brand:hover .yy-brand-surname {
+        color: var(--accent);
+    }
+
+    .yy-brand:hover::after {
+        transform: scaleX(1);
+        transform-origin: left;
+    }
 }
 
 .yy-nav {
@@ -845,13 +1053,15 @@ html[data-view-mode="designer"] #minimal-mode-view {
     transition: transform 0.3s var(--ease-curve);
 }
 
-.yy-nav a:hover {
-    color: var(--text-heading);
-}
+@media (hover: hover) and (pointer: fine) {
+    .yy-nav a:hover {
+        color: var(--text-heading);
+    }
 
-.yy-nav a:hover::after {
-    transform: scaleX(1);
-    transform-origin: left;
+    .yy-nav a:hover::after {
+        transform: scaleX(1);
+        transform-origin: left;
+    }
 }
 
 .yy-header-right {
@@ -879,7 +1089,7 @@ html[data-view-mode="designer"] #minimal-mode-view {
     );
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(35, 93, 108, 0.26);
+    border: 1px solid rgba(133, 206, 209, 0.32);
     box-shadow:
         0 6px 18px rgba(35, 93, 108, 0.07),
         inset 0 1px 0 rgba(255, 255, 255, 0.95);
@@ -899,7 +1109,7 @@ html[data-view-mode="designer"] #minimal-mode-view {
     content: '';
     position: absolute;
     top: -20%;
-    left: -130%;
+    left: 0;
     width: 65%;
     height: 140%;
     background: linear-gradient(
@@ -908,15 +1118,15 @@ html[data-view-mode="designer"] #minimal-mode-view {
         rgba(255, 255, 255, 0.85) 50%,
         transparent 100%
     );
-    transform: skewX(-20deg);
+    transform: translateX(-200%) skewX(-20deg);
     animation: glassSheenSweep 3.8s var(--ease-out-expo) infinite;
     pointer-events: none;
 }
 
 @keyframes glassSheenSweep {
-    0%   { left: -130%; }
-    45%  { left: 160%; }
-    100% { left: 160%; }
+    0%   { transform: translateX(-200%) skewX(-20deg); }
+    45%  { transform: translateX(246.15%) skewX(-20deg); }
+    100% { transform: translateX(246.15%) skewX(-20deg); }
 }
 
 .btn-glass-cv .glass-arrow {
@@ -925,21 +1135,23 @@ html[data-view-mode="designer"] #minimal-mode-view {
     transition: transform 0.3s var(--ease-curve), color 0.3s ease;
 }
 
-.btn-glass-cv:hover {
-    transform: translateY(-2px);
-    border-color: var(--accent);
-    color: var(--accent);
-    box-shadow:
-        0 10px 26px rgba(35, 93, 108, 0.14),
-        inset 0 1px 0 #FFFFFF;
-}
+@media (hover: hover) and (pointer: fine) {
+    .btn-glass-cv:hover {
+        transform: translateY(-2px);
+        border-color: var(--accent);
+        color: var(--accent);
+        box-shadow:
+            0 10px 26px rgba(35, 93, 108, 0.14),
+            inset 0 1px 0 #FFFFFF;
+    }
 
-.btn-glass-cv:hover .glass-arrow {
-    transform: translateX(-3px);
-}
+    .btn-glass-cv:hover .glass-arrow {
+        transform: translateX(-3px);
+    }
 
-.btn-glass-cv:hover .glass-arrow-out {
-    transform: translate(2px, -2px);
+    .btn-glass-cv:hover .glass-arrow-out {
+        transform: translate(2px, -2px);
+    }
 }
 
 .yy-mobile-btn {
@@ -1106,31 +1318,6 @@ html[data-view-mode="designer"] #minimal-mode-view {
     font-size: clamp(22px, 2.6vw, 30px);
     font-weight: 400;
     color: var(--accent-sage);
-}
-
-.yy-sec-kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 5px 13px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.72);
-    border: 1px solid var(--border);
-    font-family: var(--font-head);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent-sage);
-}
-
-.yy-sec-kicker::before {
-    content: '';
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--accent-sage);
-    opacity: 0.85;
 }
 
 .yy-hero-headline {
@@ -1341,6 +1528,14 @@ html[data-view-mode="designer"] #minimal-mode-view {
     color: var(--accent);
 }
 
+.yy-sub-hint {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+}
+
 .pipe-summary {
     display: flex;
     flex-wrap: wrap;
@@ -1397,8 +1592,10 @@ html[data-view-mode="designer"] #minimal-mode-view {
     border-bottom: none;
 }
 
-.yy-wf-cell:hover {
-    background: var(--bg-card-hover);
+@media (hover: hover) and (pointer: fine) {
+    .yy-wf-cell:hover {
+        background: var(--bg-card-hover);
+    }
 }
 
 .yy-wf-cell-top {
@@ -1412,7 +1609,7 @@ html[data-view-mode="designer"] #minimal-mode-view {
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    background: var(--surface-subtle);
+    background: var(--pill-aqua);
     border: 1px solid var(--border);
     display: flex;
     align-items: center;
@@ -1460,8 +1657,10 @@ html[data-view-mode="designer"] #minimal-mode-view {
     transition: border-color 0.3s ease;
 }
 
-.img-slot:hover {
-    border-color: var(--border-strong);
+@media (hover: hover) and (pointer: fine) {
+    .img-slot:hover {
+        border-color: var(--border-strong);
+    }
 }
 
 .img-slot img {
@@ -1474,7 +1673,7 @@ html[data-view-mode="designer"] #minimal-mode-view {
 .img-slot-summary {
     aspect-ratio: 4/3;
     border-radius: 12px;
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(230, 240, 236, 0.55) 100%);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(216, 238, 237, 0.5) 55%, rgba(230, 240, 236, 0.55) 100%);
     border: 1px solid var(--border-strong);
     padding: clamp(12px, 1.4vw, 18px);
     display: flex;
@@ -1505,9 +1704,11 @@ html[data-view-mode="designer"] #minimal-mode-view {
     transition: border-color 0.3s ease, transform 0.35s var(--ease-curve);
 }
 
-.fl-slot:hover {
-    border-color: var(--accent);
-    transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+    .fl-slot:hover {
+        border-color: var(--accent);
+        transform: translateY(-2px);
+    }
 }
 
 .fl-slot img {
@@ -1521,8 +1722,10 @@ html[data-view-mode="designer"] #minimal-mode-view {
     transition: transform 0.55s var(--ease-curve);
 }
 
-.fl-slot:hover img {
-    transform: scale(1.03);
+@media (hover: hover) and (pointer: fine) {
+    .fl-slot:hover img {
+        transform: scale(1.03);
+    }
 }
 
 .img-cap, .fl-cap {
@@ -1540,8 +1743,27 @@ html[data-view-mode="designer"] #minimal-mode-view {
     transition: opacity 0.25s ease;
 }
 
-.img-slot:hover .img-cap, .fl-slot:hover .fl-cap {
+@media (hover: hover) and (pointer: fine) {
+    .img-slot:hover .img-cap, .fl-slot:hover .fl-cap {
+        opacity: 1;
+    }
+}
+
+.yy-hero-showcase:focus-within .img-cap {
     opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .yy-hero-showcase:hover .img-cap {
+        opacity: 1;
+    }
+}
+
+.fl-preview-dialog {
+    position: fixed;
+    inset: 0;
+    z-index: 9501;
+    pointer-events: none;
 }
 
 .fl-preview-backdrop {
@@ -1749,9 +1971,11 @@ html[data-view-mode="designer"] #minimal-mode-view {
     transition: color 0.25s ease, border-color 0.25s ease;
 }
 
-.yy-email-big:hover {
-    color: var(--accent);
-    border-color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+    .yy-email-big:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+    }
 }
 
 .btn-copy-pill {
@@ -1760,7 +1984,7 @@ html[data-view-mode="designer"] #minimal-mode-view {
     justify-content: center;
     padding: 7px 16px;
     border-radius: 999px;
-    background: var(--pill-sage);
+    background: var(--pill-aqua);
     border: 1px solid var(--border);
     font-family: var(--font-sans);
     font-size: 12px;
@@ -1770,10 +1994,12 @@ html[data-view-mode="designer"] #minimal-mode-view {
     transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
 }
 
-.btn-copy-pill:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+    .btn-copy-pill:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        transform: translateY(-2px);
+    }
 }
 
 .yy-tree-coda {
@@ -1965,26 +2191,22 @@ html[data-view-mode="designer"] #minimal-mode-view {
     .btn-glass-cv { padding: 0 13px; font-size: 10px; }
 }
 
+.connect-label-short { display: none; }
+
 @media screen and (max-width: 420px) {
-    #header-connect-btn { padding: 0 12px; }
-    #header-connect-btn > span:first-child {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        margin: -1px;
-        overflow: hidden;
-        clip: rect(0 0 0 0);
-        white-space: nowrap;
-    }
+    #header-connect-btn { padding: 0 12px; gap: 0.3em; }
+    .connect-label-full { display: none; }
+    .connect-label-short { display: inline; }
 }
 
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .reveal-on-scroll {
+    html.js .reveal-on-scroll {
         opacity: 1 !important;
         filter: none !important;
         transform: none !important;
         transition: none !important;
+        will-change: auto !important;
     }
     *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -1996,7 +2218,7 @@ html[data-view-mode="designer"] #minimal-mode-view {
 
 @page {
     size: A4;
-    margin: 14mm 14mm 12mm 14mm;
+    margin: 12mm 14mm 11mm 14mm;
 }
 @media print {
     html, body {
@@ -2005,19 +2227,20 @@ html[data-view-mode="designer"] #minimal-mode-view {
         background: #FFFFFF !important;
         padding: 0 !important;
     }
-    body::before, .top-blur, .action-buttons, .yinyee-loader,
+    body::before, .skip-link, .top-blur, .action-buttons, .yinyee-loader,
     html[data-view-mode="designer"] #designer-mode-view,
     html[data-view-mode="minimal"] #designer-mode-view,
-    #designer-mode-view, .fl-preview-backdrop, .fl-preview-img, #petal-canvas {
+    #designer-mode-view, .fl-preview-backdrop, .fl-preview-img, .fl-preview-dialog, #petal-canvas {
         display: none !important;
     }
     html[data-view-mode="designer"] #minimal-mode-view,
     html[data-view-mode="minimal"] #minimal-mode-view,
+    #minimal-mode-view[hidden],
     #minimal-mode-view, #minimal-index-card {
         display: block !important;
         padding: 0 !important;
     }
-    .minimal-shell { padding: 0 !important; }
+    .minimal-shell { display: block !important; padding: 0 !important; }
     .cv {
         width: 100% !important;
         max-width: 100% !important;
@@ -2041,37 +2264,38 @@ html[data-view-mode="designer"] #minimal-mode-view {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
     }
-    .cv header { margin-bottom: 10pt !important; margin-top: 0 !important; gap: 12pt !important; flex-direction: row !important; align-items: flex-end !important; }
-    .cv .header-right { text-align: right !important; }
-    .cv h1 { font-size: 24pt !important; margin-bottom: 4px !important; letter-spacing: -0.5px !important; color: #000000 !important; }
-    .cv .role { font-size: 10.5pt !important; color: #1A3E68 !important; }
-    .cv .contact-item { font-size: 9pt !important; line-height: 1.5 !important; color: #2a2a2a !important; }
-    .divider { margin-bottom: 9pt !important; background: none !important; border-top: 0.75px solid rgba(0,0,0,0.2) !important; }
-    .section-title { font-size: 9pt !important; letter-spacing: 1.6px !important; margin-bottom: 8pt !important; color: #1A3E68 !important; }
-    .profile { font-size: 9.5pt !important; line-height: 1.45 !important; margin-bottom: 0 !important; color: #2a2a2a !important; }
-    .job-title { font-size: 10pt !important; color: #000000 !important; }
-    .job-date { font-size: 8.5pt !important; }
-    .cv li { font-size: 9pt !important; line-height: 1.4 !important; margin-bottom: 3pt !important; transform: none !important; color: #2a2a2a !important; }
+    .cv header { margin-bottom: 9pt !important; margin-top: 0 !important; gap: 12pt !important; flex-direction: row !important; align-items: flex-end !important; }
+    .cv .intro-left { max-width: 65% !important; }
+    .cv .header-right { text-align: right !important; flex-shrink: 0 !important; }
+    .cv h1 { font-size: 23pt !important; margin-bottom: 4px !important; letter-spacing: -0.5px !important; color: #000000 !important; }
+    .cv .role { font-size: 10pt !important; line-height: 1.3 !important; color: #1A3E68 !important; }
+    .cv .contact-item { font-size: 8.8pt !important; line-height: 1.45 !important; color: #2a2a2a !important; white-space: nowrap !important; }
+    .divider { margin-bottom: 8pt !important; background: none !important; border-top: 0.75px solid rgba(0,0,0,0.2) !important; }
+    .section-title { font-size: 8.8pt !important; letter-spacing: 1.6px !important; margin-bottom: 7pt !important; color: #1A3E68 !important; }
+    .profile { font-size: 9pt !important; line-height: 1.42 !important; margin-bottom: 0 !important; color: #2a2a2a !important; }
+    .job-title { font-size: 9.8pt !important; color: #000000 !important; }
+    .job-date { font-size: 8.3pt !important; }
+    .cv li { font-size: 8.7pt !important; line-height: 1.38 !important; margin-bottom: 2.5pt !important; transform: none !important; color: #2a2a2a !important; }
     .cv li::before { top: 0.48em !important; background: #1A3E68 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-    .cv section { margin-bottom: 9pt !important; page-break-inside: avoid; break-inside: avoid; transform: none !important; }
-    .job { margin-bottom: 8pt !important; page-break-inside: avoid; break-inside: avoid; }
-    .job + .job { margin-top: 10pt !important; padding-top: 10pt !important; }
-    .company { font-size: 9pt !important; margin-bottom: 6pt !important; color: #1A3E68 !important; }
+    .cv section { margin-bottom: 8pt !important; page-break-inside: avoid; break-inside: avoid; transform: none !important; }
+    .job { margin-bottom: 6pt !important; page-break-inside: avoid; break-inside: avoid; }
+    .job + .job { margin-top: 7pt !important; padding-top: 6pt !important; }
+    .company { font-size: 8.8pt !important; margin-bottom: 4.5pt !important; color: #1A3E68 !important; }
     .two-column { grid-template-columns: 1fr 1fr !important; gap: 20pt !important; margin-top: 2pt !important; }
-    .edu-title { font-size: 9pt !important; color: #000000 !important; }
-    .education { margin-bottom: 6pt !important; }
-    .education p { font-size: 8.5pt !important; line-height: 1.4 !important; color: #2a2a2a !important; }
-    .interests { font-size: 9pt !important; line-height: 1.5 !important; color: #2a2a2a !important; }
+    .edu-title { font-size: 8.8pt !important; color: #000000 !important; }
+    .education { margin-bottom: 5.5pt !important; }
+    .education p { font-size: 8.3pt !important; line-height: 1.38 !important; color: #2a2a2a !important; }
+    .interests { font-size: 8.8pt !important; line-height: 1.45 !important; color: #2a2a2a !important; }
     .cv-end {
         display: block !important;
-        margin-top: 8pt;
+        margin-top: 7pt;
         text-align: center;
         font-size: 8pt;
         letter-spacing: 3px;
         color: #AAAAAA;
         page-break-before: avoid;
         break-before: avoid;
-        line-height: 2;
+        line-height: 1.8;
     }
     .cv-credit {
         display: block;
@@ -2081,9 +2305,16 @@ html[data-view-mode="designer"] #minimal-mode-view {
     }
     a { color: inherit !important; text-decoration: none !important; }
 }
+@media (scripting: none) {
+    #petal-canvas,
+    #yinyee-loader,
+    .btn-living-work,
+    .btn-print { display: none !important; }
+}
 </style>
 </head>
 <body>
+<a href="#minimal-index-card" class="skip-link" id="skip-to-main">Skip to main content</a>
 <div class="top-blur" aria-hidden="true"></div>
 
 <div id="sr-mode-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
@@ -2117,25 +2348,25 @@ html[data-view-mode="designer"] #minimal-mode-view {
 
 <div id="minimal-mode-view" class="mode-wrapper">
     <div class="minimal-shell">
-        <main class="cv" id="minimal-index-card">
+        <main class="cv" id="minimal-index-card" tabindex="-1">
 
             <header>
                 <div class="intro-left">
                     <h1>PARITOSH SHARMA</h1>
-                    <div class="role">Brand Implementation | Project Design</div>
+                    <div class="role">Project &amp; Design Executive</div>
                 </div>
                 <div class="header-right">
                     <div class="contact-item">Delhi NCR, India</div>
-                    <div class="contact-item"><a id="contact-email" href="#contact" data-email-trigger="1" aria-label="Email Paritosh Sharma"></a></div>
-                    <div class="contact-item"><a href="https://www.linkedin.com/in/paritosh-sharma-96986b37a" target="_blank" rel="noopener noreferrer">linkedin.com/in/paritosh-sharma</a></div>
+                    <div class="contact-item"><a id="contact-email" href="mailto:jobs.paritosh@gmail.com" data-email-trigger="1" aria-label="Email Paritosh Sharma at jobs.paritosh@gmail.com">jobs.paritosh@gmail.com</a></div>
+                    <div class="contact-item"><a href="https://www.linkedin.com/in/paritosh-sharma-96986b37a" target="_blank" rel="noopener noreferrer" aria-label="Paritosh Sharma on LinkedIn">LinkedIn <span aria-hidden="true">↗</span></a></div>
                 </div>
             </header>
 
             <div class="action-buttons">
-                <a href="#" class="btn btn-primary btn-print" onclick="window.print(); return false;">Print / Save as PDF</a>
-                <a href="#contact" id="email-btn" data-email-trigger="1" class="btn btn-secondary">Let's Connect</a>
+                <button type="button" class="btn btn-primary btn-print" onclick="window.print();">Print / Save as PDF</button>
+                <a href="mailto:jobs.paritosh@gmail.com" id="email-btn" data-email-trigger="1" class="btn btn-secondary">Let's Connect</a>
 
-                <button type="button" onclick="triggerModeSwitch('designer', 'top')" class="btn btn-living-work" aria-label="Open Selected Work Portfolio">
+                <button type="button" onclick="triggerModeSwitch('designer', 'top', false, this)" class="btn btn-living-work" aria-label="Open Selected Work Portfolio">
                     <span>Selected Work</span>
                     <span class="living-work-arrow" aria-hidden="true">→</span>
                 </button>
@@ -2146,7 +2377,7 @@ html[data-view-mode="designer"] #minimal-mode-view {
             <section>
                 <h2 class="section-title">Profile</h2>
                 <div class="profile">
-                    Project &amp; Design professional with hands-on experience in brand rollouts, production artwork, and project coordination. With a background in Business Administration and practical design experience, I bring a structured and detail-oriented approach to creative work, combining design execution with stakeholder coordination.
+                    I'm a Project &amp; Design Executive supporting a pan-India corporate identity rollout across 500+ dealership sites. My work includes adapting approved brand guidelines to site-specific dimensions, structural conditions and regional language requirements, coordinating dealer, territory and Head Office reviews, and maintaining project trackers through production hand-offs, dispatch and post-installation documentation. I bring a background in Business Administration alongside practical design and production experience.
                 </div>
             </section>
 
@@ -2154,19 +2385,20 @@ html[data-view-mode="designer"] #minimal-mode-view {
                 <h2 class="section-title">Experience</h2>
                 <div class="job">
                     <div class="job-top">
-                        <div class="job-title">Project &amp; Design Executive</div>
+                        <h3 class="job-title">Project &amp; Design Executive</h3>
                         <div class="job-date">Sep 2025 – Present</div>
                     </div>
                     <div class="company">Saksham Signs Pvt. Ltd.</div>
                     <ul>
                         <li>Prepared production-ready artwork layouts and environmental graphics for 500+ dealership sites across India, adapting Head Office brand guidelines to individual site conditions — dimensions, structural constraints, and regional language scripts — while maintaining brand compliance across the rollout.</li>
-                        <li>Managed a multi-stage approval pipeline across dealer, territory, and Head Office stakeholders; tracked artwork status, production dates, dispatch details, and installation confirmation per site with periodic summaries shared with Head Office.</li>
+                        <li>Developed artwork for Mahindra’s dealership fascia revamp, alongside ongoing corporate identity implementation and production artwork for the Swaraj dealership rollout.</li>
+                        <li>Coordinated a multi-stage approval pipeline across dealer, territory, and Head Office stakeholders; tracked artwork status, production dates, dispatch details, and installation confirmation per site with periodic summaries shared with Head Office.</li>
                         <li>Maintained project records end-to-end for each site — verifying production details before release, coordinating with the production team on logistics, and closing out documentation through to confirmed installation.</li>
                     </ul>
                 </div>
                 <div class="job">
                     <div class="job-top">
-                        <div class="job-title">Freelance Designer</div>
+                        <h3 class="job-title">Freelance Designer</h3>
                         <div class="job-date">Jul 2025 – Aug 2025</div>
                     </div>
                     <div class="company">Freelance</div>
@@ -2222,15 +2454,15 @@ html[data-view-mode="designer"] #minimal-mode-view {
                     <section>
                         <h2 class="section-title">Education</h2>
                         <div class="education">
-                            <div class="edu-title">Adobe Creative Suite &amp; Animation Training</div>
+                            <h3 class="edu-title">Adobe Creative Suite &amp; 2D Animation Training</h3>
                             <p>MAAC, Preet Vihar | 2023 – 2025</p>
                         </div>
                         <div class="education">
-                            <div class="edu-title">Bachelor of Business Administration (BBA)</div>
+                            <h3 class="edu-title">Bachelor of Business Administration (BBA)</h3>
                             <p>Delhi Metropolitan Education (GGSIPU)<br>2020 – 2023 | 85%</p>
                         </div>
                         <div class="education">
-                            <div class="edu-title">Class XII (Commerce)</div>
+                            <h3 class="edu-title">Class XII (Commerce)</h3>
                             <p>CBSE | 2020 | 75.4%</p>
                         </div>
                     </section>
@@ -2242,14 +2474,13 @@ html[data-view-mode="designer"] #minimal-mode-view {
     </div>
 </div>
 
-<div id="designer-mode-view" class="mode-wrapper">
+<div id="designer-mode-view" class="mode-wrapper" hidden>
     <div class="designer-shell">
 
         <header class="yy-header">
             <div class="yy-header-inner">
-                <a href="#about-sec" class="yy-brand" onclick="return scrollToDesignerSection('about-sec', event);">
-                    <span class="yy-brand-dot" aria-hidden="true"></span>
-                    <span>PARITOSH SHARMA</span>
+                <a href="./" class="yy-brand" onclick="triggerModeSwitch('minimal', 'top'); return false;" title="Back to CV" aria-label="Paritosh Sharma — Return to CV">
+                    <span>Paritosh</span> <span class="yy-brand-surname">Sharma</span>
                 </a>
 
                 <nav class="yy-nav" aria-label="Portfolio navigation">
@@ -2262,11 +2493,12 @@ html[data-view-mode="designer"] #minimal-mode-view {
                 <div class="yy-header-right">
                     <button type="button" class="yy-mobile-btn" id="yy-mobile-btn" aria-expanded="false" aria-controls="yy-mobile-drawer" onclick="toggleMobileNav()">
                         <span>MENU</span>
-                        <span id="yy-mobile-icon">+</span>
+                        <span id="yy-mobile-icon" aria-hidden="true">+</span>
                     </button>
 
-                    <a href="#contact" id="header-connect-btn" data-email-trigger="1" class="btn-glass-cv" title="Send an email to Paritosh Sharma">
-                        <span>LET'S CONNECT</span>
+                    <a href="mailto:jobs.paritosh@gmail.com" id="header-connect-btn" data-email-trigger="1" class="btn-glass-cv" title="Send an email to Paritosh Sharma">
+                        <span class="connect-label-full">LET'S CONNECT</span>
+                        <span class="connect-label-short">CONNECT</span>
                         <span class="glass-arrow glass-arrow-out" aria-hidden="true">↗</span>
                     </a>
                 </div>
@@ -2282,15 +2514,14 @@ html[data-view-mode="designer"] #minimal-mode-view {
             </nav>
         </header>
 
-        <main class="yy-container">
+        <main class="yy-container" id="designer-main" tabindex="-1" hidden>
 
-            <section class="yy-section reveal-on-scroll" id="about-sec">
+            <section class="yy-section reveal-on-scroll" id="about-sec" tabindex="-1">
                 <div class="yy-sec-bar">
                     <div class="yy-sec-bar-left">
-                        <h2 class="yy-sec-title">Selected Work</h2>
+                        <span class="yy-sec-title">Selected Work</span>
                         <span class="yy-sec-num">(01)</span>
                     </div>
-                    <span class="yy-sec-kicker">Brand Implementation &nbsp;·&nbsp; Project Design</span>
                 </div>
 
                 <h1 class="yy-hero-headline">
@@ -2300,15 +2531,15 @@ html[data-view-mode="designer"] #minimal-mode-view {
                 <div class="yy-hero-subgrid">
                     <div>
                         <p class="yy-hero-lead">
-                            Selected work spanning corporate identity implementation, production artwork and project coordination. This includes adapting Swaraj’s brand guidelines to the varied requirements of <strong>500+ dealership sites across India</strong>, alongside commissioned digital illustration.
+                            A selection of projects spanning corporate identity implementation, production artwork and digital illustration. This includes my work on the Swaraj dealership fascia revamp, adapting approved brand guidelines to the varied dimensions, structural conditions and regional requirements of <strong>500+ dealership sites across India</strong>.
                         </p>
                         <div style="display:flex; flex-wrap:wrap; gap:10px;">
-                            <a href="#case-study-sec" class="btn btn-primary" onclick="return scrollToDesignerSection('case-study-sec', event);">Explore Case Studies ↓</a>
-                            <a href="#career-sec" class="btn btn-secondary" style="background:rgba(255,255,255,0.65);" onclick="return scrollToDesignerSection('career-sec', event);">Career &amp; Education ↓</a>
+                            <a href="#case-study-sec" class="btn btn-primary" onclick="return scrollToDesignerSection('case-study-sec', event);">Explore Case Studies <span aria-hidden="true">↓</span></a>
+                            <a href="#career-sec" class="btn btn-secondary" style="background:rgba(255,255,255,0.65);" onclick="return scrollToDesignerSection('career-sec', event);">Career &amp; Education <span aria-hidden="true">↓</span></a>
                         </div>
                     </div>
 
-                    <div class="yy-metrics-strip" aria-label="Portfolio highlights">
+                    <div class="yy-metrics-strip" role="group" aria-label="Portfolio highlights">
                         <div class="yy-metric-item">
                             <div class="yy-metric-val">500+</div>
                             <div class="yy-metric-label">Dealership Sites<br>Across India · Ongoing rollout</div>
@@ -2325,7 +2556,7 @@ html[data-view-mode="designer"] #minimal-mode-view {
                 </div>
             </section>
 
-            <section class="yy-section" id="case-study-sec">
+            <section class="yy-section" id="case-study-sec" tabindex="-1">
                 <div class="yy-sec-bar reveal-on-scroll">
                     <div class="yy-sec-bar-left">
                         <h2 class="yy-sec-title">Case Study</h2>
@@ -2365,7 +2596,7 @@ html[data-view-mode="designer"] #minimal-mode-view {
                                     src="assets/swaraj/hero.webp"
                                     data-remote="https://s-paritosh.github.io/assets/swaraj/hero.webp"
                                     data-fallback="swaraj-hero"
-                                    alt="Completed Swaraj dealership site — pan-India branding revamp"
+                                    alt="Completed Swaraj dealership fascia installation — pan-India corporate identity rollout"
                                     width="1400" height="613"
                                     loading="eager"
                                     decoding="async"
@@ -2388,14 +2619,14 @@ html[data-view-mode="designer"] #minimal-mode-view {
                                 <span class="pipe-arrow" aria-hidden="true">→</span>
                                 <span class="pipe-pill" role="listitem">Production &amp; dispatch</span>
                                 <span class="pipe-arrow" aria-hidden="true">→</span>
-                                <span class="pipe-pill" role="listitem">Installation &amp; closure</span>
+                                <span class="pipe-pill" role="listitem">Confirmation &amp; documentation</span>
                             </div>
 
                             <div class="yy-workflow-board reveal-on-scroll">
                                 <div class="yy-wf-cell">
                                     <div class="yy-wf-cell-top">
                                         <div class="yy-wf-dot">
-                                            <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
                                         </div>
                                         <div class="yy-wf-name">Site intake</div>
                                     </div>
@@ -2405,7 +2636,7 @@ html[data-view-mode="designer"] #minimal-mode-view {
                                 <div class="yy-wf-cell">
                                     <div class="yy-wf-cell-top">
                                         <div class="yy-wf-dot">
-                                            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+                                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
                                         </div>
                                         <div class="yy-wf-name">Artwork &amp; fascia mockup</div>
                                     </div>
@@ -2415,7 +2646,7 @@ html[data-view-mode="designer"] #minimal-mode-view {
                                 <div class="yy-wf-cell">
                                     <div class="yy-wf-cell-top">
                                         <div class="yy-wf-dot">
-                                            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                                         </div>
                                         <div class="yy-wf-name">Dealer confirmation</div>
                                     </div>
@@ -2425,7 +2656,7 @@ html[data-view-mode="designer"] #minimal-mode-view {
                                 <div class="yy-wf-cell">
                                     <div class="yy-wf-cell-top">
                                         <div class="yy-wf-dot">
-                                            <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                                         </div>
                                         <div class="yy-wf-name">Head Office approval</div>
                                     </div>
@@ -2435,7 +2666,7 @@ html[data-view-mode="designer"] #minimal-mode-view {
                                 <div class="yy-wf-cell">
                                     <div class="yy-wf-cell-top">
                                         <div class="yy-wf-dot">
-                                            <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+                                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
                                         </div>
                                         <div class="yy-wf-name">Production &amp; dispatch</div>
                                     </div>
@@ -2445,11 +2676,11 @@ html[data-view-mode="designer"] #minimal-mode-view {
                                 <div class="yy-wf-cell">
                                     <div class="yy-wf-cell-top">
                                         <div class="yy-wf-dot">
-                                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                                         </div>
-                                        <div class="yy-wf-name">Installation &amp; closure</div>
+                                        <div class="yy-wf-name">Installation confirmation &amp; documentation</div>
                                     </div>
-                                    <div class="yy-wf-desc">Collects post-installation photographs from the dealership for project records, and confirms closure with production and the relevant stakeholders once installation is complete.</div>
+                                    <div class="yy-wf-desc">Collects post-installation photographs from the dealership for project records, and confirms completion with production and the relevant stakeholders once installation is complete.</div>
                                 </div>
                             </div>
 
@@ -2462,26 +2693,26 @@ html[data-view-mode="designer"] #minimal-mode-view {
 
                             <div class="img-grid reveal-on-scroll" role="list" aria-label="Completed site photographs">
                                 <div class="img-slot" role="listitem">
-                                    <img src="assets/swaraj/site-01.webp" data-remote="https://s-paritosh.github.io/assets/swaraj/site-01.webp" data-fallback="site-01" alt="Dealer site revamp — pan-India branding rollout" width="900" height="675" loading="lazy" decoding="async">
+                                    <img src="assets/swaraj/site-01.webp" data-remote="https://s-paritosh.github.io/assets/swaraj/site-01.webp" data-fallback="site-01" alt="Completed Swaraj dealership fascia installation — site example 1 of 5" width="900" height="675" loading="lazy" decoding="async">
                                     <div class="img-cap">Completed dealer site revamp</div>
                                 </div>
                                 <div class="img-slot" role="listitem">
-                                    <img src="assets/swaraj/site-02.webp" data-remote="https://s-paritosh.github.io/assets/swaraj/site-02.webp" data-fallback="site-02" alt="Dealer site revamp — pan-India branding rollout" width="900" height="675" loading="lazy" decoding="async">
+                                    <img src="assets/swaraj/site-02.webp" data-remote="https://s-paritosh.github.io/assets/swaraj/site-02.webp" data-fallback="site-02" alt="Completed Swaraj dealership fascia installation — site example 2 of 5" width="900" height="675" loading="lazy" decoding="async">
                                     <div class="img-cap">Completed dealer site revamp</div>
                                 </div>
                                 <div class="img-slot" role="listitem">
-                                    <img src="assets/swaraj/site-03.webp" data-remote="https://s-paritosh.github.io/assets/swaraj/site-03.webp" data-fallback="site-03" alt="Dealer site revamp — pan-India branding rollout" width="900" height="675" loading="lazy" decoding="async">
+                                    <img src="assets/swaraj/site-03.webp" data-remote="https://s-paritosh.github.io/assets/swaraj/site-03.webp" data-fallback="site-03" alt="Completed Swaraj dealership fascia installation — site example 3 of 5" width="900" height="675" loading="lazy" decoding="async">
                                     <div class="img-cap">Completed dealer site revamp</div>
                                 </div>
                                 <div class="img-slot" role="listitem">
-                                    <img src="assets/swaraj/site-04.webp" data-remote="https://s-paritosh.github.io/assets/swaraj/site-04.webp" data-fallback="site-04" alt="Dealer site revamp — pan-India branding rollout" width="900" height="675" loading="lazy" decoding="async">
+                                    <img src="assets/swaraj/site-04.webp" data-remote="https://s-paritosh.github.io/assets/swaraj/site-04.webp" data-fallback="site-04" alt="Completed Swaraj dealership fascia installation — site example 4 of 5" width="900" height="675" loading="lazy" decoding="async">
                                     <div class="img-cap">Completed dealer site revamp</div>
                                 </div>
                                 <div class="img-slot" role="listitem">
-                                    <img src="assets/swaraj/site-05.webp" data-remote="https://s-paritosh.github.io/assets/swaraj/site-05.webp" data-fallback="site-05" alt="Dealer site revamp — pan-India branding rollout" width="900" height="675" loading="lazy" decoding="async">
+                                    <img src="assets/swaraj/site-05.webp" data-remote="https://s-paritosh.github.io/assets/swaraj/site-05.webp" data-fallback="site-05" alt="Completed Swaraj dealership fascia installation — site example 5 of 5" width="900" height="675" loading="lazy" decoding="async">
                                     <div class="img-cap">Completed dealer site revamp</div>
                                 </div>
-                                <div class="img-slot-summary" aria-label="Rollout scale summary">
+                                <div class="img-slot-summary" role="listitem" aria-label="Rollout scale summary">
                                     <span style="font-family:var(--font-head); font-size:10px; font-weight:600; letter-spacing:1.4px; text-transform:uppercase; color:var(--accent-sage);">CORPORATE IDENTITY ROLLOUT</span>
                                     <div style="font-family:var(--font-serif); font-style:italic; font-size:clamp(22px, 2.1vw, 27px); color:var(--text-heading); line-height:1.05;">500+ Sites</div>
                                     <div style="font-size:11.5px; line-height:1.48; color:var(--text-main); max-width:26ch;">One identity, adapted to every site's dimensions, structure &amp; regional script.</div>
@@ -2498,16 +2729,15 @@ html[data-view-mode="designer"] #minimal-mode-view {
                         <aside class="yy-col-4 yy-sticky-col reveal-on-scroll">
                             <div class="proj-tags">
                                 <span class="tag">Digital Illustration</span>
-                                <span class="tag">Visual Artwork</span>
                             </div>
 
-                            <h3 class="yy-case-title">Commissioned Illustration Work</h3>
+                            <h3 class="yy-case-title">Commissioned Illustrations</h3>
                             <div class="yy-case-client">Freelance · Jul – Aug 2025</div>
 
                             <div class="yy-role-box">
                                 <span class="yy-box-label">About This Work</span>
                                 <p>
-                                    Illustrations developed for a premium tea export brand — subject matter, style direction, and composition guided by client briefs and expectations, with artwork refined across revision rounds until final approval.
+                                    I developed commissioned illustrations for a premium tea export brand, translating client briefs and visual direction into considered artwork and compositions. The work involved exploring subject matter, refining visual details and incorporating feedback across multiple revision rounds until the final illustrations were approved.
                                 </p>
                             </div>
 
@@ -2517,7 +2747,7 @@ html[data-view-mode="designer"] #minimal-mode-view {
                         </aside>
 
                         <div class="yy-col-8">
-                            <div class="yy-hero-showcase fl-hero-frame fl-hold-target reveal-on-scroll" tabindex="0" aria-label="Ink landscape illustration — press and hold to preview" oncontextmenu="return false;">
+                            <div class="yy-hero-showcase fl-hero-frame fl-hold-target reveal-on-scroll" role="button" tabindex="0" aria-expanded="false" aria-label="Ink landscape illustration — press and hold, or press Enter to preview" oncontextmenu="return false;">
                                 <img
                                     src="assets/freelance/hero-illus.webp"
                                     data-remote="https://s-paritosh.github.io/assets/freelance/hero-illus.webp"
@@ -2533,26 +2763,27 @@ html[data-view-mode="designer"] #minimal-mode-view {
 
                             <div class="yy-sub-header reveal-on-scroll">
                                 <span class="yy-sub-title">Commissioned Series</span>
+                                <span class="yy-sub-hint">Hold or press Enter to preview</span>
                             </div>
 
-                            <div class="fl-grid reveal-on-scroll" role="list" aria-label="Freelance illustration work">
-                                <div class="fl-slot fl-hold-target" role="listitem" tabindex="0" aria-label="Tea leaves digital illustration — press and hold to preview" oncontextmenu="return false;">
+                            <div class="fl-grid reveal-on-scroll" role="group" aria-label="Freelance illustration work">
+                                <div class="fl-slot fl-hold-target" role="button" tabindex="0" aria-expanded="false" aria-label="Tea leaves digital illustration — press and hold, or press Enter to preview" oncontextmenu="return false;">
                                     <img src="assets/freelance/illus-1.webp" data-remote="https://s-paritosh.github.io/assets/freelance/illus-1.webp" data-fallback="illus-1" alt="Hands releasing fresh tea leaves — digital illustration" width="900" height="900" loading="lazy" decoding="async" draggable="false">
                                     <div class="fl-cap">Tea leaves · Digital illustration</div>
                                 </div>
-                                <div class="fl-slot fl-hold-target" role="listitem" tabindex="0" aria-label="Tea picker digital illustration — press and hold to preview" oncontextmenu="return false;">
+                                <div class="fl-slot fl-hold-target" role="button" tabindex="0" aria-expanded="false" aria-label="Tea picker digital illustration — press and hold, or press Enter to preview" oncontextmenu="return false;">
                                     <img src="assets/freelance/illus-2.webp" data-remote="https://s-paritosh.github.io/assets/freelance/illus-2.webp" data-fallback="illus-2" alt="Tea picker with harvest bag — digital illustration" width="900" height="900" loading="lazy" decoding="async" draggable="false">
                                     <div class="fl-cap">Tea picker · Digital illustration</div>
                                 </div>
-                                <div class="fl-slot fl-hold-target" role="listitem" tabindex="0" aria-label="Tea harvest digital illustration — press and hold to preview" oncontextmenu="return false;">
+                                <div class="fl-slot fl-hold-target" role="button" tabindex="0" aria-expanded="false" aria-label="Tea harvest digital illustration — press and hold, or press Enter to preview" oncontextmenu="return false;">
                                     <img src="assets/freelance/illus-3.webp" data-remote="https://s-paritosh.github.io/assets/freelance/illus-3.webp" data-fallback="illus-3" alt="Woman carrying tea harvest — digital illustration" width="900" height="900" loading="lazy" decoding="async" draggable="false">
                                     <div class="fl-cap">Tea harvest · Digital illustration</div>
                                 </div>
-                                <div class="fl-slot fl-hold-target" role="listitem" tabindex="0" aria-label="Botanical digital illustration — press and hold to preview" oncontextmenu="return false;">
+                                <div class="fl-slot fl-hold-target" role="button" tabindex="0" aria-expanded="false" aria-label="Botanical digital illustration — press and hold, or press Enter to preview" oncontextmenu="return false;">
                                     <img src="assets/freelance/illus-4.webp" data-remote="https://s-paritosh.github.io/assets/freelance/illus-4.webp" data-fallback="illus-4" alt="Botanical — cinnamon and tea leaves — digital illustration" width="900" height="900" loading="lazy" decoding="async" draggable="false">
                                     <div class="fl-cap">Botanical · Digital illustration</div>
                                 </div>
-                                <div class="fl-slot fl-hold-target" role="listitem" tabindex="0" aria-label="Candid portrait digital illustration — press and hold to preview" oncontextmenu="return false;">
+                                <div class="fl-slot fl-hold-target" role="button" tabindex="0" aria-expanded="false" aria-label="Candid portrait digital illustration — press and hold, or press Enter to preview" oncontextmenu="return false;">
                                     <img src="assets/freelance/illus-5.webp" data-remote="https://s-paritosh.github.io/assets/freelance/illus-5.webp" data-fallback="illus-5" alt="Candid portrait of a woman in tea fields — digital illustration" width="900" height="900" loading="lazy" decoding="async" draggable="false">
                                     <div class="fl-cap">Candid portrait · Digital illustration</div>
                                 </div>
@@ -2563,7 +2794,7 @@ html[data-view-mode="designer"] #minimal-mode-view {
                 </div>
             </section>
 
-            <section class="yy-section" id="career-sec">
+            <section class="yy-section" id="career-sec" tabindex="-1">
                 <div class="yy-sec-bar reveal-on-scroll">
                     <div class="yy-sec-bar-left">
                         <h2 class="yy-sec-title">Career &amp; Education</h2>
@@ -2578,16 +2809,16 @@ html[data-view-mode="designer"] #minimal-mode-view {
 
                         <div class="yy-exp-row">
                             <div class="job-top">
-                                <div class="job-title">Project &amp; Design Executive</div>
+                                <h4 class="job-title">Project &amp; Design Executive</h4>
                                 <div class="job-date">Sep 2025 – Present</div>
                             </div>
                             <div class="company">Saksham Signs Pvt. Ltd.</div>
-                            <p class="yy-exp-summary">At Saksham Signs, I contribute to Swaraj’s nationwide Corporate Identity rollout across 500+ dealership sites. My work combines site-specific fascia and signage adaptation with coordination across dealers, territory teams, Head Office and production — from artwork preparation and approvals through dispatch and installation follow-up.</p>
+                            <p class="yy-exp-summary">At Saksham Signs, I contribute to Swaraj’s nationwide Corporate Identity rollout across 500+ dealership sites, and more recently to Mahindra’s dealership fascia revamp. My work combines site-specific fascia and signage adaptation with coordination across dealers, territory teams, Head Office and production — from artwork preparation and approvals through dispatch and installation follow-up.</p>
                         </div>
 
                         <div class="yy-exp-row">
                             <div class="job-top">
-                                <div class="job-title">Freelance Designer</div>
+                                <h4 class="job-title">Freelance Designer</h4>
                                 <div class="job-date">Jul 2025 – Aug 2025</div>
                             </div>
                             <div class="company">Freelance</div>
@@ -2638,7 +2869,7 @@ html[data-view-mode="designer"] #minimal-mode-view {
                             <div class="yy-edu-list">
                                 <div class="yy-edu-item">
                                     <div class="yy-edu-top">
-                                        <div class="yy-edu-name">Adobe Creative Suite &amp; Animation Training</div>
+                                        <h4 class="yy-edu-name">Adobe Creative Suite &amp; 2D Animation Training</h4>
                                         <div class="yy-edu-year">2023 – 2025</div>
                                     </div>
                                     <div class="yy-edu-inst">MAAC, Preet Vihar</div>
@@ -2646,7 +2877,7 @@ html[data-view-mode="designer"] #minimal-mode-view {
 
                                 <div class="yy-edu-item">
                                     <div class="yy-edu-top">
-                                        <div class="yy-edu-name">Bachelor of Business Administration (BBA)</div>
+                                        <h4 class="yy-edu-name">Bachelor of Business Administration (BBA)</h4>
                                         <div class="yy-edu-year">2020 – 2023</div>
                                     </div>
                                     <div class="yy-edu-inst">Delhi Metropolitan Education (GGSIPU) &nbsp;|&nbsp; 85%</div>
@@ -2654,7 +2885,7 @@ html[data-view-mode="designer"] #minimal-mode-view {
 
                                 <div class="yy-edu-item">
                                     <div class="yy-edu-top">
-                                        <div class="yy-edu-name">Class XII (Commerce)</div>
+                                        <h4 class="yy-edu-name">Class XII (Commerce)</h4>
                                         <div class="yy-edu-year">2020</div>
                                     </div>
                                     <div class="yy-edu-inst">CBSE &nbsp;|&nbsp; 75.4%</div>
@@ -2666,7 +2897,7 @@ html[data-view-mode="designer"] #minimal-mode-view {
                 </div>
             </section>
 
-            <footer class="yy-footer reveal-on-scroll" id="connect-sec">
+            <footer class="yy-footer reveal-on-scroll" id="connect-sec" tabindex="-1">
                 <div class="yy-sec-bar">
                     <div class="yy-sec-bar-left">
                         <h2 class="yy-sec-title">Connect</h2>
@@ -2678,7 +2909,7 @@ html[data-view-mode="designer"] #minimal-mode-view {
                     <div>
                         <p class="yy-connect-lead">Share your thoughts!</p>
                         <div class="yy-email-row">
-                            <a href="#contact" id="footer-email-link" data-email-trigger="1" class="yy-email-big" aria-label="Email Paritosh Sharma"></a>
+                            <a href="mailto:jobs.paritosh@gmail.com" id="footer-email-link" data-email-trigger="1" class="yy-email-big" aria-label="Email Paritosh Sharma at jobs.paritosh@gmail.com">jobs.paritosh@gmail.com</a>
                             <button type="button" onclick="copyEmailAddress(this)" class="btn-copy-pill">Copy</button>
                         </div>
                         <p class="yy-footer-note">
@@ -2688,7 +2919,7 @@ html[data-view-mode="designer"] #minimal-mode-view {
 
                     <div class="yy-footer-actions">
                         <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
-                            <a href="https://www.linkedin.com/in/paritosh-sharma-96986b37a" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding:8px 16px; font-size:12.5px; background:rgba(255,255,255,0.7);">LinkedIn ↗</a>
+                            <a href="https://www.linkedin.com/in/paritosh-sharma-96986b37a" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding:8px 16px; font-size:12.5px; background:rgba(255,255,255,0.7);">LinkedIn <span aria-hidden="true">↗</span></a>
                             <button type="button" onclick="triggerModeSwitch('minimal', 'top')" class="btn-glass-cv">
                                 <span class="glass-arrow" aria-hidden="true">←</span>
                                 <span>BACK TO CV</span>
@@ -2699,11 +2930,11 @@ html[data-view-mode="designer"] #minimal-mode-view {
 
                 <div class="yy-tree-coda">
                     <div class="yy-tree-stage" aria-hidden="true">
-                        <svg class="yy-tree-svg" viewBox="0 0 460 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <svg class="yy-tree-svg" viewBox="0 0 460 230" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
 
                             <line x1="30" y1="212" x2="430" y2="212" stroke="#235D6C" stroke-opacity="0.28" stroke-width="1"/>
                             <ellipse cx="230" cy="212" rx="74" ry="4" stroke="#2C6A5B" stroke-opacity="0.24" stroke-width="1"/>
-                            <ellipse cx="230" cy="212" rx="124" ry="7" stroke="#235D6C" stroke-opacity="0.14" stroke-width="0.8" stroke-dasharray="3 4"/>
+                            <ellipse cx="230" cy="212" rx="124" ry="7" stroke="#85CED1" stroke-opacity="0.26" stroke-width="0.8" stroke-dasharray="3 4"/>
 
                             <g stroke="#235D6C" stroke-opacity="0.26" stroke-width="0.9">
                                 <line x1="78" y1="44" x2="90" y2="44"/>
@@ -2732,7 +2963,7 @@ html[data-view-mode="designer"] #minimal-mode-view {
 
                                     <path d="M184 135 Q162 126 142 114" stroke="#2C6A5B" stroke-width="0.95" stroke-linecap="round"/>
                                     <path d="M142 114 C128 110 116 114 108 122 C120 124 134 120 142 114 Z" fill="#E2EFE9" stroke="#2C6A5B" stroke-width="0.95"/>
-                                    <path d="M142 114 C132 102 126 92 124 82 C134 88 140 100 142 114 Z" fill="#E1ECF4" stroke="#235D6C" stroke-width="0.95"/>
+                                    <path d="M142 114 C132 102 126 92 124 82 C134 88 140 100 142 114 Z" fill="#D6F0F0" stroke="#235D6C" stroke-width="0.95"/>
 
                                     <path d="M174 95 Q152 84 134 74" stroke="#2C6A5B" stroke-width="0.9" stroke-linecap="round"/>
                                     <path d="M134 74 C120 70 106 74 98 82 C110 84 124 80 134 74 Z" fill="#E2EFE9" stroke="#2C6A5B" stroke-width="0.95"/>
@@ -2751,7 +2982,7 @@ html[data-view-mode="designer"] #minimal-mode-view {
                                     <path d="M212 120 Q194 106 180 96" stroke="#1D2E2B" stroke-width="1" stroke-linecap="round"/>
                                     <path d="M180 96 C168 90 156 92 148 98 C160 100 172 99 180 96 Z" fill="#FFFFFF" stroke="#2C6A5B" stroke-width="0.9"/>
                                     <path d="M208 71 Q190 56 176 46" stroke="#2C6A5B" stroke-width="0.95" stroke-linecap="round"/>
-                                    <path d="M176 46 C164 40 150 42 142 48 C154 52 166 50 176 46 Z" fill="#E1ECF4" stroke="#235D6C" stroke-width="0.95"/>
+                                    <path d="M176 46 C164 40 150 42 142 48 C154 52 166 50 176 46 Z" fill="#D6F0F0" stroke="#235D6C" stroke-width="0.95"/>
                                     <path d="M202 24 C194 14 190 6 192 -2 C200 6 202 16 202 24 Z" fill="#E2EFE9" stroke="#2C6A5B" stroke-width="0.95"/>
                                     <path d="M202 24 C212 14 222 10 232 12 C224 20 212 24 202 24 Z" fill="#FFFFFF" stroke="#235D6C" stroke-width="0.9"/>
                                 </g>
@@ -2765,10 +2996,10 @@ html[data-view-mode="designer"] #minimal-mode-view {
                                     <line x1="246" y1="78" x2="254" y2="79" stroke="#1D2E2B" stroke-width="1.4" stroke-linecap="round"/>
 
                                     <path d="M243 124 Q262 110 278 100" stroke="#235D6C" stroke-width="0.95" stroke-linecap="round"/>
-                                    <path d="M278 100 C290 94 304 96 312 104 C300 106 288 104 278 100 Z" fill="#E1ECF4" stroke="#235D6C" stroke-width="0.95"/>
+                                    <path d="M278 100 C290 94 304 96 312 104 C300 106 288 104 278 100 Z" fill="#D6F0F0" stroke="#235D6C" stroke-width="0.95"/>
                                     <path d="M250 78 Q268 62 286 52" stroke="#2C6A5B" stroke-width="0.95" stroke-linecap="round"/>
                                     <path d="M286 52 C298 46 312 48 320 56 C308 58 296 56 286 52 Z" fill="#E2EFE9" stroke="#2C6A5B" stroke-width="0.95"/>
-                                    <path d="M260 32 C268 20 278 14 290 16 C280 24 270 30 260 32 Z" fill="#E1ECF4" stroke="#235D6C" stroke-width="0.95"/>
+                                    <path d="M260 32 C268 20 278 14 290 16 C280 24 270 30 260 32 Z" fill="#D6F0F0" stroke="#235D6C" stroke-width="0.95"/>
                                 </g>
 
                                 <g class="bamboo-culm-right">
@@ -2780,21 +3011,21 @@ html[data-view-mode="designer"] #minimal-mode-view {
                                     <line x1="279" y1="100" x2="287" y2="102" stroke="#1D2E2B" stroke-width="1.35" stroke-linecap="round"/>
 
                                     <path d="M271 139 Q294 130 316 120" stroke="#235D6C" stroke-width="0.95" stroke-linecap="round"/>
-                                    <path d="M316 120 C330 116 344 120 352 128 C340 130 326 126 316 120 Z" fill="#E1ECF4" stroke="#235D6C" stroke-width="0.95"/>
+                                    <path d="M316 120 C330 116 344 120 352 128 C340 130 326 126 316 120 Z" fill="#D6F0F0" stroke="#235D6C" stroke-width="0.95"/>
                                     <path d="M316 120 C324 108 332 98 334 88 C324 94 318 106 316 120 Z" fill="#FFFFFF" stroke="#2C6A5B" stroke-width="0.9"/>
 
                                     <path d="M300 64 C314 56 328 56 338 62 C326 66 312 66 300 64 Z" fill="#E2EFE9" stroke="#2C6A5B" stroke-width="0.95"/>
-                                    <path d="M300 64 C306 50 308 38 304 28 C298 38 298 52 300 64 Z" fill="#E1ECF4" stroke="#235D6C" stroke-width="0.95"/>
+                                    <path d="M300 64 C306 50 308 38 304 28 C298 38 298 52 300 64 Z" fill="#D6F0F0" stroke="#235D6C" stroke-width="0.95"/>
                                 </g>
 
                                 <path d="M206 212 C204 202 200 194 194 190 C198 198 202 205 206 212 Z" fill="#E2EFE9" stroke="#2C6A5B" stroke-width="0.9"/>
-                                <path d="M248 212 C252 203 258 196 264 192 C258 200 253 206 248 212 Z" fill="#E1ECF4" stroke="#235D6C" stroke-width="0.9"/>
+                                <path d="M248 212 C252 203 258 196 264 192 C258 200 253 206 248 212 Z" fill="#D6F0F0" stroke="#235D6C" stroke-width="0.9"/>
 
                                 <g class="falling-svg-leaf-1">
                                     <path d="M148 118 C138 114 130 118 124 124 C134 125 142 122 148 118 Z" fill="#E2EFE9" stroke="#2C6A5B" stroke-width="0.85"/>
                                 </g>
                                 <g class="falling-svg-leaf-2">
-                                    <path d="M308 110 C318 106 326 110 332 116 C322 117 314 114 308 110 Z" fill="#E1ECF4" stroke="#235D6C" stroke-width="0.85"/>
+                                    <path d="M308 110 C318 106 326 110 332 116 C322 117 314 114 308 110 Z" fill="#D6F0F0" stroke="#235D6C" stroke-width="0.85"/>
                                 </g>
                                 <g class="falling-svg-leaf-3">
                                     <path d="M224 132 C216 126 210 128 204 134 C212 136 218 135 224 132 Z" fill="#FFFFFF" stroke="#2C6A5B" stroke-width="0.85"/>
@@ -2807,9 +3038,9 @@ html[data-view-mode="designer"] #minimal-mode-view {
 
                     <div class="yy-tree-coords">
                         <span>28.6129° N, 77.2294° E</span>
-                        <span>·</span>
+                        <span aria-hidden="true">·</span>
                         <span>DESIGN / EXECUTION / IMPACT</span>
-                        <span>·</span>
+                        <span aria-hidden="true">·</span>
                         <span>© PARITOSH SHARMA</span>
                     </div>
                 </div>
@@ -2833,35 +3064,27 @@ function announceModeChange(message) {
     }
 }
 
+var CONTACT_EMAIL = 'jobs.paritosh@gmail.com';
+var CONTACT_MAILTO = 'mailto:' + CONTACT_EMAIL;
+
 function resolveContactEndpoint() {
-    var u = [106, 111, 98, 115, 46, 112, 97, 114, 105, 116, 111, 115, 104];
-    var d = [103, 109, 97, 105, 108, 46, 99, 111, 109];
-    var m = [109, 97, 105, 108, 116, 111, 58];
-    var decode = function(codes) { return String.fromCharCode.apply(null, codes); };
-    var addr = decode(u) + String.fromCharCode(64) + decode(d);
     return {
-        addr: addr,
-        href: decode(m) + addr
+        addr: CONTACT_EMAIL,
+        href: CONTACT_MAILTO
     };
 }
 
 (function initEmailShield() {
-    var endpoint = resolveContactEndpoint();
-    ['contact-email', 'footer-email-link'].forEach(function(id) {
-        var el = document.getElementById(id);
-        if (el) {
-            el.textContent = endpoint.addr;
-        }
-    });
-
     document.querySelectorAll('[data-email-trigger="1"]').forEach(function(el) {
         el.addEventListener('click', function(e) {
-            e.preventDefault();
-            var targetHref = resolveContactEndpoint().href;
-            if (prefersReducedMotion()) {
-                window.location.href = targetHref;
+            if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
                 return;
             }
+            if (prefersReducedMotion()) {
+                return;
+            }
+            e.preventDefault();
+            var targetHref = el.getAttribute('href') || CONTACT_MAILTO;
             burstParticles(el);
             setTimeout(function() {
                 window.location.href = targetHref;
@@ -2921,10 +3144,29 @@ function resolveContactEndpoint() {
 
 var revealObserver = null;
 
+function markRevealVisible(el, delayMs) {
+    if (typeof delayMs === 'number') {
+        el.style.setProperty('--reveal-delay', delayMs + 'ms');
+    }
+    el.classList.add('is-visible');
+    if (prefersReducedMotion()) {
+        el.classList.add('reveal-done');
+        return;
+    }
+    var cleanupMs = 820 + (delayMs || 0);
+    setTimeout(function() {
+        if (el.classList.contains('is-visible')) {
+            el.classList.add('reveal-done');
+        }
+    }, cleanupMs);
+}
+
 function initScrollBlurReveals() {
     var items = document.querySelectorAll('#designer-mode-view .reveal-on-scroll');
     if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
-        items.forEach(function(el) { el.classList.add('is-visible'); });
+        items.forEach(function(el) {
+            el.classList.add('is-visible', 'reveal-done');
+        });
         return;
     }
 
@@ -2942,8 +3184,7 @@ function initScrollBlurReveals() {
         });
 
         visibleBatch.forEach(function(el, index) {
-            el.style.setProperty('--reveal-delay', (index * 85) + 'ms');
-            el.classList.add('is-visible');
+            markRevealVisible(el, index * 85);
         });
     }, {
         rootMargin: '0px 0px -45px 0px',
@@ -2951,7 +3192,7 @@ function initScrollBlurReveals() {
     });
 
     items.forEach(function(el) {
-        el.classList.remove('is-visible');
+        el.classList.remove('is-visible', 'reveal-done');
         revealObserver.observe(el);
     });
 }
@@ -2966,15 +3207,19 @@ function scrollToDesignerSection(sectionId, event) {
     if (!targetEl) return false;
 
     if (targetEl.classList.contains('reveal-on-scroll')) {
-        targetEl.classList.add('is-visible');
+        markRevealVisible(targetEl, 0);
     }
     targetEl.querySelectorAll('.reveal-on-scroll').forEach(function(el) {
-        el.classList.add('is-visible');
+        markRevealVisible(el, 0);
     });
 
     if (window.history && window.history.replaceState) {
         try {
-            window.history.replaceState({ viewMode: 'designer', section: sectionId }, '', '#' + sectionId);
+            window.history.replaceState(
+                { viewMode: 'designer', section: sectionId },
+                '',
+                window.location.pathname + window.location.search + '#' + sectionId
+            );
         } catch (e) {}
     }
 
@@ -2982,11 +3227,14 @@ function scrollToDesignerSection(sectionId, event) {
         behavior: prefersReducedMotion() ? 'auto' : 'smooth',
         block: 'start'
     });
+    targetEl.focus({ preventScroll: true });
     return false;
 }
 
 var startPetals = function() {};
 var stopPetals = function() {};
+var triggerPetalGust = function() {};
+var clearPetalGust = function() {};
 
 (function initFallingPetals() {
     var canvas = document.getElementById('petal-canvas');
@@ -2994,9 +3242,12 @@ var stopPetals = function() {};
     var ctx = canvas.getContext('2d');
     var width = 0, height = 0, dpr = 1;
     var petals = [];
+    var gustPetals = [];
     var PETAL_COUNT = 20;
     var petalsRafId = null;
     var petalsRunning = false;
+    var lastPetalTimestamp = null;
+    var windSeed = 0;
 
     function resize() {
         width = window.innerWidth;
@@ -3009,12 +3260,74 @@ var stopPetals = function() {};
     window.addEventListener('resize', resize);
     resize();
 
+    function sampleWindField(x, y, timeSec) {
+        var maxDim = Math.max(width, height, 360);
+        var freq = 2.6 / maxDim;
+        var spanScale = Math.min(Math.max(Math.hypot(width, height), 700), 2200) / 1450;
+        var nx = x * freq + windSeed;
+        var ny = y * freq - windSeed * 0.7;
+        var t = timeSec * 0.65;
+        var fx = (Math.sin(ny * 2.1 + t * 1.1) * 48 + Math.cos(nx * 1.6 - ny * 1.4 + t * 0.8) * 34) * spanScale;
+        var fy = (Math.cos(nx * 2.0 - t * 0.95) * 56 + Math.sin(nx * 1.3 + ny * 1.9 + t * 0.7) * 38) * spanScale;
+        return { fx: fx, fy: fy };
+    }
+
+    function drawOrganicLeaf(p, alpha) {
+        var finalAlpha = alpha * p.baseAlpha;
+        if (finalAlpha <= 0.005) return;
+        var s = p.size;
+        var halfW = s * p.widthRatio;
+        var bend = p.bend * s;
+        var pitchCos = Math.cos(p.pitch);
+        var rollSin = Math.sin(p.roll);
+        var foreshortenY = (pitchCos >= 0 ? 1 : -1) * Math.max(0.16, Math.abs(pitchCos));
+
+        ctx.save();
+        ctx.globalAlpha = finalAlpha;
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        ctx.transform(1, rollSin * 0.26, rollSin * 0.18, foreshortenY, 0, 0);
+
+        ctx.beginPath();
+        ctx.moveTo(bend * 0.25, -s);
+        ctx.bezierCurveTo(halfW + bend * 0.6, -s * 0.36, halfW * 0.95 + bend * 0.4, s * 0.42, -bend * 0.15, s);
+        ctx.bezierCurveTo(-halfW * 0.92 + bend * 0.2, s * 0.44, -halfW + bend * 0.35, -s * 0.34, bend * 0.25, -s);
+        ctx.closePath();
+
+        ctx.fillStyle = p.tint;
+        ctx.fill();
+        ctx.lineWidth = Math.max(0.65, s * 0.068);
+        ctx.strokeStyle = p.stroke;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(bend * 0.2, -s * 0.74);
+        ctx.quadraticCurveTo(bend * 0.45, 0, -bend * 0.15, s * 1.1);
+        ctx.stroke();
+
+        ctx.restore();
+    }
+
     function createPetal(randomY) {
-        var isSage = Math.random() > 0.42;
+        var tintRoll = Math.random();
+        var tint, stroke;
+        if (tintRoll < 0.5) {
+            tint = 'rgba(44, 106, 91, 0.10)';
+            stroke = 'rgba(44, 106, 91, 0.19)';
+        } else if (tintRoll < 0.82) {
+            tint = 'rgba(35, 93, 108, 0.09)';
+            stroke = 'rgba(35, 93, 108, 0.17)';
+        } else {
+            tint = 'rgba(133, 206, 209, 0.11)';
+            stroke = 'rgba(133, 206, 209, 0.20)';
+        }
         return {
             x: Math.random() * width,
             y: randomY ? Math.random() * height : -28,
             size: 5.5 + Math.random() * 6,
+            widthRatio: 0.52 + Math.random() * 0.20,
+            bend: (Math.random() - 0.5) * 0.30,
+            baseAlpha: 1,
             speedY: 0.17 + Math.random() * 0.24,
             speedX: -0.11 + Math.random() * 0.22,
             swayAmp: 0.35 + Math.random() * 0.55,
@@ -3022,10 +3335,12 @@ var stopPetals = function() {};
             angle: Math.random() * Math.PI * 2,
             spin: -0.0035 + Math.random() * 0.007,
             phase: Math.random() * Math.PI * 2,
-            flutter: Math.random() * Math.PI * 2,
-            flutterSpeed: 0.0075 + Math.random() * 0.01,
-            tint: isSage ? 'rgba(44, 106, 91, 0.10)' : 'rgba(35, 93, 108, 0.09)',
-            stroke: isSage ? 'rgba(44, 106, 91, 0.19)' : 'rgba(35, 93, 108, 0.17)'
+            pitch: Math.random() * Math.PI * 2,
+            pitchSpeed: 0.0075 + Math.random() * 0.01,
+            roll: Math.random() * Math.PI * 2,
+            rollSpeed: 0.004 + Math.random() * 0.006,
+            tint: tint,
+            stroke: stroke
         };
     }
 
@@ -3033,66 +3348,228 @@ var stopPetals = function() {};
         petals.push(createPetal(true));
     }
 
-    function renderPetals() {
-        if (!petalsRunning || document.hidden || document.documentElement.getAttribute('data-view-mode') !== 'designer') {
+    function pickAquaPalette() {
+        var tones = [
+            { tint: 'rgba(133, 206, 209, 0.74)', stroke: 'rgba(102, 184, 188, 0.62)' },
+            { tint: 'rgba(176, 228, 230, 0.80)', stroke: 'rgba(133, 206, 209, 0.68)' },
+            { tint: 'rgba(224, 246, 247, 0.84)', stroke: 'rgba(133, 206, 209, 0.58)' },
+            { tint: 'rgba(133, 206, 209, 0.46)', stroke: 'rgba(116, 194, 198, 0.54)' }
+        ];
+        return tones[Math.floor(Math.random() * tones.length)];
+    }
+
+    function spawnOrganicPetalGust() {
+        gustPetals = [];
+        windSeed = Math.random() * 100;
+        var area = width * height;
+        var total = Math.round(Math.min(118, Math.max(48, area / 11500)));
+        var diag = Math.hypot(width, height);
+        var spanScale = Math.min(Math.max(diag, 700), 2200) / 1450;
+        var sizeScale = Math.min(1.14, Math.max(0.76, Math.min(width, height) / 760));
+
+        for (var i = 0; i < total; i++) {
+            var depth = Math.pow(Math.random(), 1.35);
+            var tone = pickAquaPalette();
+            var streamRoll = Math.random();
+            var x, y, vx, vy, angle;
+            var speedBase = (66 + depth * 164 + Math.random() * 78) * spanScale;
+
+            if (streamRoll < 0.36) {
+                angle = (-38 + Math.random() * 62) * (Math.PI / 180);
+                x = -40 + Math.random() * (width * 0.45);
+                y = height * (0.05 + Math.random() * 0.95);
+                vx = Math.cos(angle) * speedBase;
+                vy = Math.sin(angle) * speedBase;
+            } else if (streamRoll < 0.62) {
+                angle = (-118 + Math.random() * 68) * (Math.PI / 180);
+                x = width * (-0.05 + Math.random() * 1.05);
+                y = height * (0.68 + Math.random() * 0.42);
+                vx = Math.cos(angle) * speedBase * 0.85;
+                vy = Math.sin(angle) * speedBase * 0.95;
+            } else if (streamRoll < 0.82) {
+                angle = (18 + Math.random() * 78) * (Math.PI / 180);
+                x = width * (-0.08 + Math.random() * 0.92);
+                y = -35 + Math.random() * (height * 0.32);
+                vx = Math.cos(angle) * speedBase * 0.85;
+                vy = Math.sin(angle) * speedBase * 0.85;
+            } else {
+                angle = Math.random() * Math.PI * 2;
+                x = width * (0.10 + Math.random() * 0.80);
+                y = height * (0.12 + Math.random() * 0.76);
+                vx = Math.cos(angle) * speedBase * 0.48;
+                vy = Math.sin(angle) * speedBase * 0.48;
+            }
+
+            var shapeRoll = Math.random();
+            var widthRatio, size;
+            if (shapeRoll < 0.35) {
+                widthRatio = 0.34 + Math.random() * 0.14;
+                size = (7 + depth * 19) * sizeScale;
+            } else if (shapeRoll < 0.75) {
+                widthRatio = 0.50 + Math.random() * 0.18;
+                size = (5.5 + depth * 17) * sizeScale;
+            } else {
+                widthRatio = 0.68 + Math.random() * 0.18;
+                size = (4.5 + depth * 14) * sizeScale;
+            }
+
+            gustPetals.push({
+                age: 0,
+                delay: Math.random() * 540,
+                life: 1380 + Math.random() * 680,
+                x: x,
+                y: y,
+                vx: vx,
+                vy: vy,
+                turbulenceGain: 0.55 + Math.random() * 1.15,
+                swirlDir: Math.random() > 0.5 ? 1 : -1,
+                swirlFreq: 0.9 + Math.random() * 1.8,
+                swirlPhase: Math.random() * Math.PI * 2,
+                swirlAmp: (12 + Math.random() * 42) * spanScale,
+                drag: 0.991 - Math.random() * 0.008,
+                size: size,
+                widthRatio: widthRatio,
+                bend: (Math.random() - 0.5) * 0.58,
+                baseAlpha: 0.55 + depth * 0.45,
+                angle: Math.random() * Math.PI * 2,
+                baseSpin: (Math.random() - 0.5) * 2.6,
+                spinWobbleAmp: 0.6 + Math.random() * 1.8,
+                spinWobbleFreq: 1.2 + Math.random() * 2.4,
+                pitch: Math.random() * Math.PI * 2,
+                pitchSpeed: (Math.random() > 0.5 ? 1 : -1) * (1.1 + Math.random() * 2.7),
+                roll: Math.random() * Math.PI * 2,
+                rollSpeed: (Math.random() > 0.5 ? 1 : -1) * (0.8 + Math.random() * 2.1),
+                tint: tone.tint,
+                stroke: tone.stroke
+            });
+        }
+    }
+
+    function slowFadeAlpha(t) {
+        if (t < 0.24) {
+            var pIn = t / 0.24;
+            return pIn * pIn * (3 - 2 * pIn);
+        }
+        if (t > 0.50) {
+            var pOut = (1 - t) / 0.50;
+            return Math.pow(Math.max(0, pOut), 1.7);
+        }
+        return 1;
+    }
+
+    function renderPetals(timestamp) {
+        var inDesigner = document.documentElement.getAttribute('data-view-mode') === 'designer';
+        if (!petalsRunning || document.hidden || (!inDesigner && gustPetals.length === 0)) {
             petalsRunning = false;
             petalsRafId = null;
+            lastPetalTimestamp = null;
             return;
         }
 
+        var dtMs = (lastPetalTimestamp === null) ? (1000 / 60) : (timestamp - lastPetalTimestamp);
+        dtMs = Math.min(Math.max(dtMs, 0), 50);
+        var dt = dtMs / 1000;
+        var dtFactor = dtMs / (1000 / 60);
+        var timeSec = timestamp / 1000;
+        lastPetalTimestamp = timestamp;
+
         ctx.clearRect(0, 0, width, height);
 
-        for (var i = 0; i < petals.length; i++) {
-            var p = petals[i];
-            p.phase += p.swaySpeed;
-            p.flutter += p.flutterSpeed;
-            p.y += p.speedY;
-            p.x += p.speedX + Math.sin(p.phase) * p.swayAmp;
-            p.angle += p.spin;
+        if (inDesigner) {
+            for (var i = 0; i < petals.length; i++) {
+                var p = petals[i];
+                p.phase += p.swaySpeed * dtFactor;
+                p.pitch += p.pitchSpeed * dtFactor;
+                p.roll += p.rollSpeed * dtFactor;
+                p.y += p.speedY * dtFactor;
+                p.x += (p.speedX + Math.sin(p.phase) * p.swayAmp) * dtFactor;
+                p.angle += p.spin * dtFactor;
 
-            if (p.y > height + 28) {
-                petals[i] = createPetal(false);
+                if (p.y > height + 28) {
+                    petals[i] = createPetal(false);
+                }
+                if (p.x > width + 28) p.x = -24;
+                if (p.x < -28) p.x = width + 24;
+
+                drawOrganicLeaf(p, 1);
             }
-            if (p.x > width + 28) p.x = -24;
-            if (p.x < -28) p.x = width + 24;
-
-            ctx.save();
-            ctx.translate(p.x, p.y);
-            ctx.rotate(p.angle);
-            ctx.scale(1, 0.68 + 0.32 * Math.abs(Math.cos(p.flutter)));
-
-            ctx.beginPath();
-            ctx.moveTo(0, -p.size);
-            ctx.bezierCurveTo(p.size * 0.65, -p.size * 0.35, p.size * 0.62, p.size * 0.45, 0, p.size);
-            ctx.bezierCurveTo(-p.size * 0.62, p.size * 0.45, -p.size * 0.65, -p.size * 0.35, 0, -p.size);
-            ctx.closePath();
-
-            ctx.fillStyle = p.tint;
-            ctx.fill();
-            ctx.lineWidth = 0.75;
-            ctx.strokeStyle = p.stroke;
-            ctx.stroke();
-
-            ctx.beginPath();
-            ctx.moveTo(0, -p.size * 0.75);
-            ctx.lineTo(0, p.size * 1.15);
-            ctx.stroke();
-
-            ctx.restore();
         }
 
-        petalsRafId = requestAnimationFrame(renderPetals);
+        var aliveGust = 0;
+        for (var j = 0; j < gustPetals.length; j++) {
+            var g = gustPetals[j];
+            g.age += dtMs;
+            if (g.age < g.delay) {
+                aliveGust++;
+                continue;
+            }
+            var t = (g.age - g.delay) / g.life;
+            if (t >= 1) continue;
+            aliveGust++;
+
+            var localSec = (g.age - g.delay) / 1000;
+            var wind = sampleWindField(g.x, g.y, timeSec);
+            var eddyX = Math.cos(localSec * g.swirlFreq + g.swirlPhase) * g.swirlAmp * g.swirlDir;
+            var eddyY = Math.sin(localSec * g.swirlFreq * 1.15 + g.swirlPhase) * g.swirlAmp;
+            var dragPow = Math.pow(g.drag, dtFactor);
+
+            g.vx = g.vx * dragPow + (wind.fx * g.turbulenceGain + eddyX) * dt * 0.85;
+            g.vy = g.vy * dragPow + (wind.fy * g.turbulenceGain + eddyY) * dt * 0.85;
+            g.x += g.vx * dt;
+            g.y += g.vy * dt;
+
+            var wobbleSpin = g.baseSpin + Math.sin(localSec * g.spinWobbleFreq + g.swirlPhase) * g.spinWobbleAmp;
+            g.angle += wobbleSpin * dt;
+            g.pitch += g.pitchSpeed * (0.65 + 0.55 * Math.abs(Math.sin(localSec * 1.4 + g.swirlPhase))) * dt;
+            g.roll += g.rollSpeed * dt;
+
+            drawOrganicLeaf(g, slowFadeAlpha(t));
+        }
+
+        if (aliveGust === 0 && gustPetals.length > 0) {
+            gustPetals = [];
+            canvas.classList.remove('is-gust');
+        }
+
+        if (aliveGust > 0 || inDesigner) {
+            petalsRafId = requestAnimationFrame(renderPetals);
+        } else {
+            petalsRunning = false;
+            petalsRafId = null;
+            lastPetalTimestamp = null;
+        }
     }
 
     startPetals = function() {
         if (petalsRunning || prefersReducedMotion() || document.hidden) return;
         if (document.documentElement.getAttribute('data-view-mode') !== 'designer') return;
         petalsRunning = true;
+        lastPetalTimestamp = null;
         petalsRafId = requestAnimationFrame(renderPetals);
+    };
+
+    clearPetalGust = function() {
+        gustPetals = [];
+        canvas.classList.remove('is-gust');
+    };
+
+    triggerPetalGust = function() {
+        if (prefersReducedMotion() || document.hidden) return;
+        resize();
+        spawnOrganicPetalGust();
+        canvas.classList.add('is-gust');
+        if (!petalsRunning) {
+            petalsRunning = true;
+            lastPetalTimestamp = null;
+            petalsRafId = requestAnimationFrame(renderPetals);
+        }
     };
 
     stopPetals = function() {
         petalsRunning = false;
+        lastPetalTimestamp = null;
+        gustPetals = [];
+        canvas.classList.remove('is-gust');
         if (petalsRafId !== null) {
             cancelAnimationFrame(petalsRafId);
             petalsRafId = null;
@@ -3110,7 +3587,7 @@ var stopPetals = function() {};
 })();
 
 var isTransitioning = false;
-var pendingMode = null;
+var pendingTransition = null;
 var DESIGNER_HASHES = ['#selected-work', '#about-sec', '#case-study-sec', '#career-sec', '#connect-sec'];
 var LOADER_COPY = {
     designer: {
@@ -3127,19 +3604,29 @@ var LOADER_COPY = {
     }
 };
 
+function syncModeAccessibility(targetMode) {
+    var minimalView = document.getElementById('minimal-mode-view');
+    var designerView = document.getElementById('designer-mode-view');
+    var minimalMain = document.getElementById('minimal-index-card');
+    var designerMain = document.getElementById('designer-main');
+    var skipLink = document.getElementById('skip-to-main');
+    if (minimalView) minimalView.hidden = (targetMode !== 'minimal');
+    if (designerView) designerView.hidden = (targetMode !== 'designer');
+    if (minimalMain) minimalMain.hidden = (targetMode !== 'minimal');
+    if (designerMain) designerMain.hidden = (targetMode !== 'designer');
+    if (skipLink) {
+        skipLink.setAttribute('href', targetMode === 'designer' ? '#designer-main' : '#minimal-index-card');
+    }
+}
+
 function applyModeState(targetMode, targetAnchor) {
     var html = document.documentElement;
     html.setAttribute('data-view-mode', targetMode);
+    syncModeAccessibility(targetMode);
 
-    if (targetAnchor && targetAnchor !== 'top') {
-        var targetEl = document.getElementById(targetAnchor);
-        if (targetEl) {
-            targetEl.scrollIntoView({ behavior: 'instant', block: 'start' });
-        } else {
-            window.scrollTo({ top: 0, behavior: 'instant' });
-        }
-    } else {
-        window.scrollTo({ top: 0, behavior: 'instant' });
+    var newMain = document.getElementById(targetMode === 'designer' ? 'designer-main' : 'minimal-index-card');
+    if (newMain) {
+        newMain.focus({ preventScroll: true });
     }
 
     if (targetMode === 'designer') {
@@ -3150,24 +3637,93 @@ function applyModeState(targetMode, targetAnchor) {
         stopPetals();
         announceModeChange('Minimal Executive CV loaded');
     }
+
+    if (targetAnchor && targetAnchor !== 'top') {
+        var targetEl = document.getElementById(targetAnchor);
+        if (targetEl) {
+            if (targetMode === 'designer') {
+                if (targetEl.classList.contains('reveal-on-scroll')) {
+                    markRevealVisible(targetEl, 0);
+                }
+                targetEl.querySelectorAll('.reveal-on-scroll').forEach(function(el) {
+                    markRevealVisible(el, 0);
+                });
+            }
+            targetEl.scrollIntoView({ behavior: 'instant', block: 'start' });
+        } else {
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+    } else {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+    }
 }
 
-function triggerModeSwitch(targetMode, targetAnchor, skipHistory) {
+function triggerModeSwitch(targetMode, targetAnchor, skipHistory, triggerEl) {
     if (isTransitioning) return;
     closeMobileNav();
 
     if (!skipHistory && window.history && window.history.pushState) {
         try {
-            window.history.pushState({ viewMode: targetMode }, '', targetMode === 'designer' ? '#selected-work' : window.location.pathname);
+            var baseUrl = window.location.pathname + window.location.search;
+            var nextHash = targetMode === 'designer'
+                ? (targetAnchor && targetAnchor !== 'top' ? '#' + targetAnchor : '#selected-work')
+                : '';
+            window.history.pushState(
+                { viewMode: targetMode, section: targetAnchor && targetAnchor !== 'top' ? targetAnchor : 'top' },
+                '',
+                baseUrl + nextHash
+            );
         } catch (e) {}
     }
 
     if (prefersReducedMotion()) {
+        clearPetalGust();
         applyModeState(targetMode, targetAnchor);
         return;
     }
 
     var loader = document.getElementById('yinyee-loader');
+
+    if (targetMode === 'designer' && triggerEl && loader) {
+        isTransitioning = true;
+        var minimalView = document.getElementById('minimal-mode-view');
+        var designerView = document.getElementById('designer-mode-view');
+
+        if (minimalView) minimalView.classList.add('gust-out');
+        loader.classList.remove('glass-return', 'is-exiting');
+        loader.classList.add('aqua-gust', 'is-active');
+        triggerPetalGust();
+
+        setTimeout(function() {
+            try {
+                applyModeState(targetMode, targetAnchor);
+            } catch (err) {
+                document.documentElement.setAttribute('data-view-mode', targetMode);
+                syncModeAccessibility(targetMode);
+            }
+            if (minimalView) minimalView.classList.remove('gust-out');
+            if (designerView) designerView.classList.add('gust-in');
+
+            setTimeout(function() {
+                if (designerView) designerView.classList.remove('gust-in');
+                loader.classList.remove('is-active', 'aqua-gust');
+                isTransitioning = false;
+                var queued = pendingTransition;
+                pendingTransition = null;
+                if (queued) {
+                    var activeMode = document.documentElement.getAttribute('data-view-mode');
+                    if (queued.mode !== activeMode) {
+                        triggerModeSwitch(queued.mode, queued.anchor, true);
+                    } else if (queued.mode === 'designer' && queued.anchor && queued.anchor !== 'top') {
+                        scrollToDesignerSection(queued.anchor);
+                    }
+                }
+            }, 1110);
+        }, 740);
+        return;
+    }
+
+    clearPetalGust();
     var topLeftEl = document.getElementById('loader-top-left');
     var wordEl = document.getElementById('loader-word');
     var digitsEl = document.getElementById('loader-digits');
@@ -3180,6 +3736,7 @@ function triggerModeSwitch(targetMode, targetAnchor, skipHistory) {
     }
     isTransitioning = true;
     var copy = LOADER_COPY[targetMode === 'designer' ? 'designer' : 'minimal'];
+    loader.classList.remove('aqua-gust');
     loader.classList.toggle('glass-return', targetMode !== 'designer');
     if (topLeftEl) topLeftEl.textContent = copy.top;
     wordEl.textContent = copy.word;
@@ -3210,6 +3767,7 @@ function triggerModeSwitch(targetMode, targetAnchor, skipHistory) {
                 applyModeState(targetMode, targetAnchor);
             } catch (err) {
                 document.documentElement.setAttribute('data-view-mode', targetMode);
+                syncModeAccessibility(targetMode);
             }
 
             setTimeout(function() {
@@ -3217,10 +3775,15 @@ function triggerModeSwitch(targetMode, targetAnchor, skipHistory) {
                 setTimeout(function() {
                     loader.classList.remove('is-active', 'is-exiting', 'glass-return');
                     isTransitioning = false;
-                    var queuedMode = pendingMode;
-                    pendingMode = null;
-                    if (queuedMode && queuedMode !== document.documentElement.getAttribute('data-view-mode')) {
-                        triggerModeSwitch(queuedMode, 'top', true);
+                    var queued = pendingTransition;
+                    pendingTransition = null;
+                    if (queued) {
+                        var activeMode = document.documentElement.getAttribute('data-view-mode');
+                        if (queued.mode !== activeMode) {
+                            triggerModeSwitch(queued.mode, queued.anchor, true);
+                        } else if (queued.mode === 'designer' && queued.anchor && queued.anchor !== 'top') {
+                            scrollToDesignerSection(queued.anchor);
+                        }
                     }
                 }, 400);
             }, 90);
@@ -3236,22 +3799,33 @@ window.addEventListener('popstate', function(e) {
     var desiredMode = (e.state && e.state.viewMode)
         ? e.state.viewMode
         : (DESIGNER_HASHES.indexOf(hash) !== -1 ? 'designer' : 'minimal');
+    var desiredAnchor = 'top';
+    if (desiredMode === 'designer') {
+        if (hash && hash !== '#selected-work' && DESIGNER_HASHES.indexOf(hash) !== -1) {
+            desiredAnchor = hash.slice(1);
+        } else if (e.state && e.state.section && e.state.section !== 'top') {
+            desiredAnchor = e.state.section;
+        }
+    }
 
     if (isTransitioning) {
-        pendingMode = desiredMode;
+        pendingTransition = { mode: desiredMode, anchor: desiredAnchor };
         return;
     }
 
     if (currentMode !== desiredMode) {
-        triggerModeSwitch(desiredMode, 'top', true);
-    } else if (desiredMode === 'designer' && hash && hash !== '#selected-work') {
-        var secId = hash.slice(1);
-        scrollToDesignerSection(secId);
+        triggerModeSwitch(desiredMode, desiredAnchor, true);
+    } else if (desiredMode === 'designer' && desiredAnchor !== 'top') {
+        scrollToDesignerSection(desiredAnchor);
+    } else if (desiredMode === 'designer') {
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
     }
 });
 
 (function syncInitialHashView() {
-    if (document.documentElement.getAttribute('data-view-mode') === 'designer') {
+    var initialMode = document.documentElement.getAttribute('data-view-mode') || 'minimal';
+    syncModeAccessibility(initialMode);
+    if (initialMode === 'designer') {
         initScrollBlurReveals();
         startPetals();
         var hash = window.location.hash;
@@ -3259,10 +3833,10 @@ window.addEventListener('popstate', function(e) {
             var targetEl = document.getElementById(hash.slice(1));
             if (targetEl) {
                 if (targetEl.classList.contains('reveal-on-scroll')) {
-                    targetEl.classList.add('is-visible');
+                    markRevealVisible(targetEl, 0);
                 }
                 targetEl.querySelectorAll('.reveal-on-scroll').forEach(function(el) {
-                    el.classList.add('is-visible');
+                    markRevealVisible(el, 0);
                 });
                 targetEl.scrollIntoView({ behavior: 'instant', block: 'start' });
             }
@@ -3301,52 +3875,95 @@ document.addEventListener('keydown', function(e) {
 
     var backdrop = document.createElement('div');
     backdrop.className = 'fl-preview-backdrop';
+    var dialogWrap = document.createElement('div');
+    dialogWrap.className = 'fl-preview-dialog';
+    dialogWrap.setAttribute('role', 'dialog');
+    dialogWrap.setAttribute('aria-modal', 'true');
+    dialogWrap.tabIndex = -1;
+    dialogWrap.hidden = true;
+    dialogWrap.setAttribute('aria-hidden', 'true');
     var preview = document.createElement('img');
     preview.className = 'fl-preview-img';
     preview.alt = '';
     preview.draggable = false;
-    preview.setAttribute('aria-hidden', 'true');
+    dialogWrap.appendChild(preview);
     document.body.appendChild(backdrop);
-    document.body.appendChild(preview);
+    document.body.appendChild(dialogWrap);
 
     var timer = null, sx = 0, sy = 0, open = false;
+    var openMode = null, activeSlot = null;
     var prevBodyOverflow = '';
     var HOLD = 220, DRIFT = 12;
 
-    function show(src) {
+    function show(src, slot, mode, altText) {
+        if (activeSlot && activeSlot !== slot) {
+            activeSlot.setAttribute('aria-expanded', 'false');
+        }
+        dialogWrap.hidden = false;
+        dialogWrap.removeAttribute('aria-hidden');
         preview.src = src;
+        preview.alt = altText || '';
+        dialogWrap.setAttribute('aria-label', (altText || 'Enlarged illustration preview') + '. Press Escape to close.');
         backdrop.classList.add('fl-active');
         preview.classList.add('fl-active');
-        prevBodyOverflow = document.body.style.overflow;
-        document.body.style.overflow = 'hidden';
+        if (!open) {
+            prevBodyOverflow = document.body.style.overflow;
+            document.body.style.overflow = 'hidden';
+        }
         open = true;
+        openMode = mode;
+        activeSlot = slot || null;
+        if (activeSlot) {
+            activeSlot.setAttribute('aria-expanded', 'true');
+        }
+        if (mode === 'keyboard') {
+            dialogWrap.focus({ preventScroll: true });
+        }
     }
 
-    function hide() {
+    function hide(restoreFocus) {
         if (!open) return;
+        var slotToFocus = (restoreFocus && openMode === 'keyboard') ? activeSlot : null;
         backdrop.classList.remove('fl-active');
         preview.classList.remove('fl-active');
+        dialogWrap.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = prevBodyOverflow;
+        if (activeSlot) {
+            activeSlot.setAttribute('aria-expanded', 'false');
+        }
         open = false;
-        setTimeout(function() { if (!open) preview.src = ''; }, 280);
+        openMode = null;
+        activeSlot = null;
+        setTimeout(function() { if (!open) { preview.src = ''; dialogWrap.hidden = true; } }, 280);
+        if (slotToFocus && slotToFocus.focus) {
+            slotToFocus.focus({ preventScroll: true });
+        }
     }
 
     function cancel() {
         if (timer) { clearTimeout(timer); timer = null; }
     }
 
-    window.addEventListener('pointerup', function() { cancel(); if (open) hide(); });
-    window.addEventListener('pointercancel', function() { cancel(); if (open) hide(); });
-    window.addEventListener('blur', function() { cancel(); if (open) hide(); });
-    window.addEventListener('scroll', function() { cancel(); if (open) hide(); }, { passive: true });
+    window.addEventListener('pointerup', function() { cancel(); if (open && openMode === 'pointer') hide(false); });
+    window.addEventListener('pointercancel', function() { cancel(); if (open && openMode === 'pointer') hide(false); });
+    window.addEventListener('blur', function() { cancel(); if (open) hide(false); });
+    window.addEventListener('scroll', function() { cancel(); if (open) hide(false); }, { passive: true });
     document.addEventListener('visibilitychange', function() {
-        if (document.hidden) { cancel(); if (open) hide(); }
+        if (document.hidden) { cancel(); if (open) hide(false); }
     });
     document.addEventListener('keydown', function(e) {
+        if (!open) return;
         if (e.key === 'Escape') {
             cancel();
-            if (open) hide();
+            hide(true);
+        } else if (e.key === 'Tab') {
+            e.preventDefault();
+            dialogWrap.focus({ preventScroll: true });
         }
+    });
+    backdrop.addEventListener('click', function() {
+        cancel();
+        if (open) hide(true);
     });
     backdrop.addEventListener('contextmenu', function(e) { e.preventDefault(); });
 
@@ -3361,7 +3978,7 @@ document.addEventListener('keydown', function(e) {
             sy = e.clientY;
             timer = setTimeout(function() {
                 timer = null;
-                show(img.currentSrc || img.src);
+                show(img.currentSrc || img.src, slot, 'pointer', img.alt);
             }, HOLD);
         });
 
@@ -3371,31 +3988,25 @@ document.addEventListener('keydown', function(e) {
             if (dx * dx + dy * dy > DRIFT * DRIFT) cancel();
         });
 
-        slot.addEventListener('pointerleave', function() { cancel(); if (open) hide(); });
+        slot.addEventListener('pointerleave', function() { cancel(); if (open && openMode === 'pointer') hide(false); });
         slot.addEventListener('contextmenu', function(e) { e.preventDefault(); });
 
         slot.addEventListener('keydown', function(e) {
             if (e.key === ' ' || e.key === 'Enter') {
                 e.preventDefault();
-                if (e.repeat || open || timer) return;
-                timer = setTimeout(function() {
-                    timer = null;
-                    show(img.currentSrc || img.src);
-                }, HOLD);
-            }
-        });
-
-        slot.addEventListener('keyup', function(e) {
-            if (e.key === ' ' || e.key === 'Enter') {
-                e.preventDefault();
+                if (e.repeat) return;
                 cancel();
-                if (open) hide();
+                if (open && activeSlot === slot) {
+                    hide(true);
+                } else {
+                    show(img.currentSrc || img.src, slot, 'keyboard', img.alt);
+                }
             }
         });
 
         slot.addEventListener('blur', function() {
             cancel();
-            if (open) hide();
+            if (open && openMode === 'pointer') hide(false);
         });
     });
 })();
@@ -3462,7 +4073,7 @@ function burstParticles(origin) {
     var cx = rect.left + rect.width / 2;
     var cy = rect.top + rect.height / 2;
     var count = 12;
-    var colors = ['#2C6A5B', '#235D6C', '#566B66'];
+    var colors = ['#2C6A5B', '#235D6C', '#85CED1', '#566B66'];
     var frag = document.createDocumentFragment();
 
     for (var i = 0; i < count; i++) {
