@@ -1,49 +1,104 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 52" width="420" height="52" role="img" aria-label="Paritosh Sharma">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 62" width="420" height="62" role="img" aria-label="Paritosh Sharma">
   <style>
-    .base {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      font-size: 34px;
-      font-weight: 700;
-      letter-spacing: -0.6px;
+    .reel {
+      animation: continuousRoll 1.9s forwards;
+    }
+
+    .script {
+      font-weight: 500;
+      fill: #235D6C;
+    }
+    .script-surname {
+      fill: #2C6A5B;
+    }
+
+    .hi {
+      font-family: "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", sans-serif;
+      font-size: 30px;
+    }
+    .jp {
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans JP", sans-serif;
+      font-size: 26px;
+      letter-spacing: 0.02em;
+    }
+    .ko {
+      font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      font-size: 28px;
+      letter-spacing: 0.02em;
+    }
+
+    .en {
+      font-family: "Instrument Serif", "Didot", "Bodoni MT", "Times New Roman", Georgia, serif;
+      font-size: 38px;
+      font-weight: 400;
+      letter-spacing: -0.015em;
       fill: #090D16;
     }
-    .hindi {
-      font-family: "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", sans-serif;
-      font-size: 33px;
-      font-weight: 600;
-      fill: #235D6C;
-      animation: rollOut 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    .en-surname {
+      font-style: italic;
+      fill: #2C6A5B;
     }
-    .latin {
-      opacity: 0;
-      transform: translateY(34px);
-      animation: rollIn 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+    .hairline {
+      stroke: #235D6C;
+      stroke-opacity: 0.22;
+      stroke-width: 1;
+      stroke-dasharray: 356;
+      stroke-dashoffset: 356;
+      animation: drawRule 0.75s cubic-bezier(0.16, 1, 0.3, 1) 1.15s forwards;
     }
-    @keyframes rollOut {
-      0%, 55% { transform: translateY(0); opacity: 1; }
-      100%    { transform: translateY(-34px); opacity: 0; }
+
+    @keyframes continuousRoll {
+      0% {
+        transform: translateY(0px);
+        animation-timing-function: linear;
+      }
+      10% {
+        transform: translateY(0px);
+        animation-timing-function: cubic-bezier(0.55, 0.05, 0.15, 1);
+      }
+      100% {
+        transform: translateY(-168px);
+      }
     }
-    @keyframes rollIn {
-      0%, 55% { transform: translateY(34px); opacity: 0; }
-      100%    { transform: translateY(0); opacity: 1; }
+
+    @keyframes drawRule {
+      to { stroke-dashoffset: 0; }
     }
+
     @media (prefers-color-scheme: dark) {
-      .base  { fill: #E6EDF3; }
-      .hindi { fill: #85CED1; }
+      .script, .script-surname { fill: #85CED1; }
+      .en { fill: #E6EDF3; }
+      .en-surname { fill: #85CED1; }
+      .hairline { stroke: #85CED1; stroke-opacity: 0.28; }
     }
+
     @media (prefers-reduced-motion: reduce) {
-      .hindi { animation: none; opacity: 0; }
-      .latin { animation: none; opacity: 1; transform: translateY(0); }
+      .reel { animation: none; transform: translateY(-168px); }
+      .hairline { animation: none; stroke-dashoffset: 0; }
     }
   </style>
+
   <defs>
-    <clipPath id="roll-window">
-      <rect x="0" y="2" width="46" height="44" />
-    </clipPath>
+    <linearGradient id="fade-v" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000" />
+      <stop offset="14%" stop-color="#fff" />
+      <stop offset="86%" stop-color="#fff" />
+      <stop offset="100%" stop-color="#000" />
+    </linearGradient>
+    <mask id="roll-stage">
+      <rect x="0" y="0" width="420" height="54" fill="url(#fade-v)" />
+    </mask>
   </defs>
-  <g clip-path="url(#roll-window)">
-    <text x="45" y="37" text-anchor="end" class="hindi">पा</text>
-    <text x="45" y="37" text-anchor="end" class="base latin">Pa</text>
+
+  <g mask="url(#roll-stage)">
+    <g class="reel">
+      <text x="2" y="38" class="script hi">पारितोष <tspan class="script-surname">शर्मा</tspan></text>
+      <text x="2" y="93" class="script jp">パリトシュ <tspan class="script-surname">シャルマ</tspan></text>
+      <text x="2" y="149" class="script ko">파리토시 <tspan class="script-surname">샤르마</tspan></text>
+      <text x="2" y="207" class="en">Paritosh<tspan dx="10" class="en-surname">Sharma</tspan></text>
+    </g>
   </g>
-  <text x="45" y="37" class="base">ritosh Sharma</text>
+
+  <line x1="2" y1="57" x2="358" y2="57" class="hairline" />
 </svg>
