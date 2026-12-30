@@ -401,19 +401,26 @@ html.js .reveal-on-scroll.reveal-done {
 .loader-top-bar,
 .loader-bottom-bar {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
     width: 100%;
     max-width: 1240px;
     margin: 0 auto;
     font-family: var(--font-mono);
-    font-size: 10.5px;
+    font-size: clamp(9.5px, 1vw, 10.5px);
     font-weight: 500;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--text-muted);
+}
+
+.loader-top-bar {
+    justify-content: flex-start;
+    padding-top: env(safe-area-inset-top, 0px);
+}
+
+.loader-bottom-bar {
+    justify-content: flex-end;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 .loader-center {
@@ -421,62 +428,130 @@ html.js .reveal-on-scroll.reveal-done {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 16px;
+    width: 100%;
     margin: auto 0;
-    padding: 24px;
+    padding: 16px 8px;
     position: relative;
 }
 
-.loader-counter-row {
-    display: flex;
-    align-items: baseline;
-    gap: 14px;
-    color: var(--text-heading);
+.loader-name-svg {
+    width: min(400px, 88vw);
+    height: auto;
+    display: block;
+    overflow: visible;
 }
 
-.loader-word {
+.loader-svg-reel {
+    transform: translateY(0px);
+}
+
+.loader-name-svg.is-playing .loader-svg-reel {
+    will-change: transform, filter;
+    animation:
+        loaderNameRollMove 1.35s forwards,
+        loaderNameRollBlur 1.35s ease-in-out forwards;
+}
+
+.loader-svg-script {
+    font-weight: 500;
+    fill: var(--accent);
+}
+
+.loader-svg-script-surname {
+    fill: var(--accent-sage);
+}
+
+.loader-svg-hi {
+    font-family: "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", sans-serif;
+    font-size: 35px;
+}
+
+.loader-svg-jp {
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans JP", sans-serif;
+    font-size: 30px;
+    letter-spacing: 0.02em;
+}
+
+.loader-svg-ko {
+    font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    font-size: 32px;
+    letter-spacing: 0.02em;
+}
+
+.loader-svg-en {
     font-family: var(--font-serif);
-    font-style: italic;
-    font-size: clamp(32px, 4vw, 44px);
+    font-size: 44px;
     font-weight: 400;
-    color: var(--accent);
-    letter-spacing: -0.01em;
-    line-height: 1;
+    letter-spacing: -0.015em;
+    fill: var(--text-heading);
 }
 
-.loader-digits {
-    font-family: var(--font-mono);
-    font-size: clamp(26px, 3.3vw, 36px);
-    font-weight: 500;
-    letter-spacing: -0.03em;
-    color: var(--text-heading);
-    font-variant-numeric: tabular-nums;
-    line-height: 1;
+.loader-svg-en-surname {
+    font-style: italic;
+    fill: var(--accent-sage);
 }
 
-.loader-track {
-    width: min(260px, 72vw);
-    height: 1.5px;
-    background: rgba(35, 93, 108, 0.14);
-    border-radius: 999px;
-    overflow: hidden;
+.loader-svg-hairline {
+    stroke: var(--accent);
+    stroke-opacity: 0.30;
+    stroke-width: 1.1;
+    opacity: 0;
+    stroke-dasharray: 268;
+    stroke-dashoffset: 268;
 }
 
-.loader-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, var(--accent-sage), var(--accent), var(--accent-aqua));
-    transition: width 0.05s linear;
+.loader-name-svg.is-playing .loader-svg-hairline {
+    animation: loaderNameDrawRule 0.38s var(--ease-curve) 1.12s forwards;
 }
 
-.loader-target-label {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    text-align: center;
+@keyframes loaderNameRollMove {
+    0% {
+        transform: translateY(0px);
+        animation-timing-function: linear;
+    }
+    10% {
+        transform: translateY(0px);
+        animation-timing-function: cubic-bezier(0.55, 0.05, 0.15, 1);
+    }
+    100% {
+        transform: translateY(-256px);
+    }
+}
+
+@keyframes loaderNameRollBlur {
+    0%, 12%   { filter: blur(0px); }
+    44%       { filter: blur(2.2px); }
+    75%       { filter: blur(0.8px); }
+    92%, 100% { filter: blur(0px); }
+}
+
+@keyframes loaderNameDrawRule {
+    0%   { opacity: 1; stroke-dashoffset: 268; }
+    100% { opacity: 1; stroke-dashoffset: 0; }
+}
+
+@media screen and (max-width: 768px) {
+    .loader-top-bar,
+    .loader-bottom-bar {
+        justify-content: center;
+        text-align: center;
+    }
+    .loader-name-svg {
+        width: min(340px, 90vw);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .loader-name-svg.is-playing .loader-svg-reel {
+        animation: none !important;
+        transform: translateY(0px) !important;
+        filter: none !important;
+    }
+    .loader-name-svg.is-playing .loader-svg-hairline {
+        animation: none !important;
+        opacity: 1 !important;
+        stroke-dashoffset: 0 !important;
+    }
 }
 
 .mode-wrapper {
@@ -1317,12 +1392,74 @@ html[data-view-mode="designer"] #minimal-mode-view {
     color: var(--text-heading);
 }
 
-.yy-sec-num {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: clamp(22px, 2.6vw, 30px);
-    font-weight: 400;
-    color: var(--accent-sage);
+.connect-roll-window {
+    --slot-h: clamp(33px, 3.9vw, 45px);
+    display: inline-block;
+    height: var(--slot-h);
+    overflow: hidden;
+    vertical-align: top;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+}
+
+.connect-reel {
+    display: flex;
+    flex-direction: column;
+}
+
+.connect-reel.is-rolling {
+    will-change: transform, filter, opacity;
+    animation:
+        connectRollMove 1.95s linear 0s 1 forwards,
+        connectRollFadeBlur 1.95s ease-in-out 0s 1 forwards;
+}
+
+.connect-roll-item {
+    display: flex;
+    align-items: center;
+    height: var(--slot-h);
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.connect-roll-item.is-lang { color: var(--accent); font-weight: 600; }
+.connect-roll-item.is-cjk {
+    font-size: 0.84em;
+    font-family: "Noto Sans KR", "Noto Sans SC", "Noto Sans JP", "PingFang SC", "Hiragino Kaku Gothic ProN", "Malgun Gothic", "Microsoft YaHei", sans-serif;
+}
+.connect-roll-item.is-cyrillic {
+    font-family: var(--font-sans);
+}
+
+@keyframes connectRollMove {
+    0% {
+        transform: translateY(0);
+        animation-timing-function: linear;
+    }
+    4% {
+        transform: translateY(0);
+        animation-timing-function: cubic-bezier(0.38, 0.04, 0.42, 1);
+    }
+    100% {
+        transform: translateY(calc(var(--slot-h) * -7));
+    }
+}
+
+@keyframes connectRollFadeBlur {
+    0%, 4%    { filter: blur(0px);   opacity: 1; }
+    24%       { filter: blur(1.8px); opacity: 0.76; }
+    52%       { filter: blur(1.5px); opacity: 0.80; }
+    76%       { filter: blur(0.6px); opacity: 0.92; }
+    92%, 100% { filter: blur(0px);   opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .connect-reel.is-rolling {
+        animation: none !important;
+        transform: translateY(0) !important;
+        filter: none !important;
+        opacity: 1 !important;
+    }
 }
 
 .yy-hero-headline {
@@ -1389,6 +1526,28 @@ html[data-view-mode="designer"] #minimal-mode-view {
     color: var(--text-heading);
     margin-bottom: 6px;
     white-space: nowrap;
+}
+
+/* Slot-machine digits for the dealership count */
+#sites-count { font-variant-numeric: tabular-nums; }
+#sites-count.is-rolling-ready { color: var(--accent-aqua); }
+#sites-count.is-settled { color: var(--text-heading); }
+.yy-reel {
+    display: inline-block;
+    height: 1.08em;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding: 0 0.1em;
+    margin: 0 -0.1em;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+}
+.yy-reel-strip,
+.yy-reel-strip span { display: block; }
+.yy-reel-strip { will-change: transform, filter; }
+.yy-reel-strip span {
+    height: 1.08em;
+    line-height: 1.08;
 }
 
 .yy-metric-label {
@@ -1503,14 +1662,27 @@ html[data-view-mode="designer"] #minimal-mode-view {
 
 .yy-hero-showcase.fl-hero-frame {
     -webkit-touch-callout: none;
+    -webkit-user-select: none;
     user-select: none;
+    touch-action: pan-y;
     cursor: pointer;
+    transition: border-color 0.3s ease;
 }
 
 .yy-hero-showcase.fl-hero-frame img {
     object-position: center 20%;
     filter: grayscale(10%) contrast(1.02);
     pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .yy-hero-showcase.fl-hero-frame:hover {
+        border-color: var(--accent);
+    }
+
+    .yy-hero-showcase.fl-hero-frame:hover img {
+        transform: scale(1.05);
+    }
 }
 
 .yy-sub-header {
@@ -1539,35 +1711,6 @@ html[data-view-mode="designer"] #minimal-mode-view {
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--text-muted);
-}
-
-.pipe-summary {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 5px;
-    margin-bottom: 18px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid var(--border);
-}
-
-.pipe-pill {
-    padding: 4px 11px;
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    background: rgba(255, 255, 255, 0.7);
-    font-family: var(--font-sans);
-    font-size: 11px;
-    font-weight: 500;
-    color: var(--text-li);
-    white-space: nowrap;
-}
-
-.pipe-arrow {
-    font-size: 10px;
-    color: var(--text-muted);
-    opacity: 0.5;
-    flex-shrink: 0;
 }
 
 .yy-workflow-board {
@@ -1637,6 +1780,27 @@ html[data-view-mode="designer"] #minimal-mode-view {
     font-size: 13.5px;
     font-weight: 600;
     color: var(--text-heading);
+    min-width: 0;
+}
+
+.yy-wf-num {
+    margin-left: auto;
+    padding-left: 8px;
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent-sage);
+    opacity: 0.72;
+    transition: opacity 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .yy-wf-cell:hover .yy-wf-num {
+        opacity: 1;
+    }
 }
 
 .yy-wf-desc {
@@ -1705,7 +1869,9 @@ html[data-view-mode="designer"] #minimal-mode-view {
     aspect-ratio: 1/1;
     cursor: pointer;
     -webkit-touch-callout: none;
+    -webkit-user-select: none;
     user-select: none;
+    touch-action: pan-y;
     transition: border-color 0.3s ease, transform 0.35s var(--ease-curve);
 }
 
@@ -1729,7 +1895,7 @@ html[data-view-mode="designer"] #minimal-mode-view {
 
 @media (hover: hover) and (pointer: fine) {
     .fl-slot:hover img {
-        transform: scale(1.03);
+        transform: scale(1.05);
     }
 }
 
@@ -1775,17 +1941,18 @@ html[data-view-mode="designer"] #minimal-mode-view {
     position: fixed;
     inset: 0;
     z-index: 9500;
-    background: rgba(9, 13, 22, 0.86);
+    background: rgba(9, 13, 22, 0.82);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.24s ease;
+    transition: opacity 0.44s var(--ease-curve) 0.06s;
 }
 
 .fl-preview-backdrop.fl-active {
     opacity: 1;
     pointer-events: auto;
+    transition: opacity 0.32s var(--ease-curve) 0s;
 }
 
 .fl-preview-img {
@@ -1802,16 +1969,34 @@ html[data-view-mode="designer"] #minimal-mode-view {
     box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
     object-fit: contain;
     opacity: 0;
+    filter: blur(6px);
     pointer-events: none;
     -webkit-touch-callout: none;
     -webkit-user-drag: none;
     user-select: none;
-    transition: opacity 0.24s ease, transform 0.32s var(--ease-curve);
+    will-change: transform, opacity, filter;
+    transition:
+        opacity 0.3s var(--ease-curve),
+        transform 0.34s var(--ease-curve),
+        filter 0.3s var(--ease-curve);
 }
 
 .fl-preview-img.fl-active {
     opacity: 1;
+    filter: blur(0px);
     transform: translate(-50%, -50%) scale(1);
+    transition:
+        opacity 0.32s var(--ease-curve),
+        transform 0.38s var(--ease-curve),
+        filter 0.32s var(--ease-curve);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fl-preview-backdrop,
+    .fl-preview-img {
+        transition: none !important;
+        filter: none !important;
+    }
 }
 
 .yy-unified-board {
@@ -2182,7 +2367,6 @@ html[data-view-mode="designer"] #minimal-mode-view {
     .fl-grid {
         grid-template-columns: repeat(3, 1fr);
     }
-    .pipe-summary { display: none; }
 }
 
 @media screen and (max-width: 480px) {
@@ -2316,6 +2500,10 @@ html[data-view-mode="designer"] #minimal-mode-view {
     .btn-living-work,
     .btn-print { display: none !important; }
 }
+@media (max-width: 360px) {
+    .yy-header-right { gap: 6px; }
+    #header-connect-btn, .yy-mobile-btn { padding-left: 8px; padding-right: 8px; }
+}
 </style>
 </head>
 <body>
@@ -2328,26 +2516,39 @@ html[data-view-mode="designer"] #minimal-mode-view {
 
 <div data-nosnippet class="yinyee-loader" id="yinyee-loader" aria-hidden="true">
     <div class="loader-top-bar">
-        <span id="loader-top-left">(00) PARITOSH SHARMA — OPENING PORTFOLIO</span>
-        <span id="loader-mode-destination">VIEW // SELECTED WORK</span>
+        <span id="loader-top-left">RETURNING TO CV</span>
     </div>
 
     <div class="loader-center">
-        <div class="loader-counter-row">
-            <span class="loader-word" id="loader-word">Loading</span>
-            <span class="loader-digits" id="loader-digits">000</span>
-        </div>
+        <svg class="loader-name-svg" id="loader-name-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 72" width="420" height="72" aria-hidden="true" focusable="false">
+            <defs>
+                <linearGradient id="loader-fade-v" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#000" />
+                    <stop offset="14%" stop-color="#fff" />
+                    <stop offset="86%" stop-color="#fff" />
+                    <stop offset="100%" stop-color="#000" />
+                </linearGradient>
+                <mask id="loader-roll-stage">
+                    <rect x="0" y="0" width="420" height="60" fill="url(#loader-fade-v)" />
+                </mask>
+            </defs>
 
-        <div class="loader-track">
-            <div class="loader-fill" id="loader-fill"></div>
-        </div>
+            <g mask="url(#loader-roll-stage)">
+                <g class="loader-svg-reel">
+                    <text x="210" y="45" text-anchor="middle" class="loader-svg-en">Paritosh <tspan class="loader-svg-en-surname">Sharma</tspan></text>
+                    <text x="210" y="109" text-anchor="middle" class="loader-svg-script loader-svg-hi">पारितोष <tspan class="loader-svg-script-surname">शर्मा</tspan></text>
+                    <text x="210" y="173" text-anchor="middle" class="loader-svg-script loader-svg-jp">パリトシュ <tspan class="loader-svg-script-surname">シャルマ</tspan></text>
+                    <text x="210" y="237" text-anchor="middle" class="loader-svg-script loader-svg-ko">파리토시 <tspan class="loader-svg-script-surname">샤르마</tspan></text>
+                    <text x="210" y="301" text-anchor="middle" class="loader-svg-en">Paritosh <tspan class="loader-svg-en-surname">Sharma</tspan></text>
+                </g>
+            </g>
 
-        <div class="loader-target-label" id="loader-sub-status">PREPARING CASE STUDIES &amp; PROJECT DETAILS</div>
+            <line x1="76" y1="60" x2="344" y2="60" class="loader-svg-hairline" />
+        </svg>
     </div>
 
     <div class="loader-bottom-bar">
         <span>S-PARITOSH.GITHUB.IO</span>
-        <span>500+ DEALERSHIP SITES · BRAND IMPLEMENTATION</span>
     </div>
 </div>
 
@@ -2525,7 +2726,6 @@ html[data-view-mode="designer"] #minimal-mode-view {
                 <div class="yy-sec-bar">
                     <div class="yy-sec-bar-left">
                         <span class="yy-sec-title">Selected Work</span>
-                        <span class="yy-sec-num">(01)</span>
                     </div>
                 </div>
 
@@ -2546,7 +2746,7 @@ html[data-view-mode="designer"] #minimal-mode-view {
 
                     <div class="yy-metrics-strip" role="group" aria-label="Portfolio highlights">
                         <div class="yy-metric-item">
-                            <div class="yy-metric-val">500+</div>
+                            <div class="yy-metric-val" id="sites-count">500+</div>
                             <div class="yy-metric-label">Dealership Sites<br>Across India · Ongoing rollout</div>
                         </div>
                         <div class="yy-metric-item">
@@ -2565,7 +2765,6 @@ html[data-view-mode="designer"] #minimal-mode-view {
                 <div class="yy-sec-bar reveal-on-scroll">
                     <div class="yy-sec-bar-left">
                         <h2 class="yy-sec-title">Case Study</h2>
-                        <span class="yy-sec-num">(02)</span>
                     </div>
                 </div>
 
@@ -2613,20 +2812,6 @@ html[data-view-mode="designer"] #minimal-mode-view {
                                 <span class="yy-sub-title">How Each Site Moves</span>
                             </div>
 
-                            <div class="pipe-summary reveal-on-scroll" role="list" aria-label="6-stage pipeline overview">
-                                <span class="pipe-pill" role="listitem">Site intake</span>
-                                <span class="pipe-arrow" aria-hidden="true">→</span>
-                                <span class="pipe-pill" role="listitem">Artwork &amp; mockup</span>
-                                <span class="pipe-arrow" aria-hidden="true">→</span>
-                                <span class="pipe-pill" role="listitem">Dealer confirmation</span>
-                                <span class="pipe-arrow" aria-hidden="true">→</span>
-                                <span class="pipe-pill" role="listitem">Head Office approval</span>
-                                <span class="pipe-arrow" aria-hidden="true">→</span>
-                                <span class="pipe-pill" role="listitem">Production &amp; dispatch</span>
-                                <span class="pipe-arrow" aria-hidden="true">→</span>
-                                <span class="pipe-pill" role="listitem">Confirmation &amp; documentation</span>
-                            </div>
-
                             <div class="yy-workflow-board reveal-on-scroll">
                                 <div class="yy-wf-cell">
                                     <div class="yy-wf-cell-top">
@@ -2634,6 +2819,7 @@ html[data-view-mode="designer"] #minimal-mode-view {
                                             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
                                         </div>
                                         <div class="yy-wf-name">Site intake</div>
+                                        <span class="yy-wf-num" aria-hidden="true">01</span>
                                     </div>
                                     <div class="yy-wf-desc">Reviews site photographs, fascia dimensions and regional requirements as they come in, following up with the territory team wherever details are missing before artwork begins.</div>
                                 </div>
@@ -2644,6 +2830,7 @@ html[data-view-mode="designer"] #minimal-mode-view {
                                             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
                                         </div>
                                         <div class="yy-wf-name">Artwork &amp; fascia mockup</div>
+                                        <span class="yy-wf-num" aria-hidden="true">02</span>
                                     </div>
                                     <div class="yy-wf-desc">Adapts brand assets to the site's dimensions, structural constraints and regional script, producing a brand-compliant fascia layout ready for dealer review.</div>
                                 </div>
@@ -2654,6 +2841,7 @@ html[data-view-mode="designer"] #minimal-mode-view {
                                             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                                         </div>
                                         <div class="yy-wf-name">Dealer confirmation</div>
+                                        <span class="yy-wf-num" aria-hidden="true">03</span>
                                     </div>
                                     <div class="yy-wf-desc">Shares the layout with the dealership and territory team, revising it against their feedback until it's signed off.</div>
                                 </div>
@@ -2664,6 +2852,7 @@ html[data-view-mode="designer"] #minimal-mode-view {
                                             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                                         </div>
                                         <div class="yy-wf-name">Head Office approval</div>
+                                        <span class="yy-wf-num" aria-hidden="true">04</span>
                                     </div>
                                     <div class="yy-wf-desc">Submits dealer-confirmed artwork to Head Office for formal sign-off, flagging any non-standard site conditions and seeking guidance before production is released.</div>
                                 </div>
@@ -2674,6 +2863,7 @@ html[data-view-mode="designer"] #minimal-mode-view {
                                             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
                                         </div>
                                         <div class="yy-wf-name">Production &amp; dispatch</div>
+                                        <span class="yy-wf-num" aria-hidden="true">05</span>
                                     </div>
                                     <div class="yy-wf-desc">Releases Head Office-approved artwork for production and relays dispatch and logistics updates between the production team, dealership and Head Office.</div>
                                 </div>
@@ -2684,6 +2874,7 @@ html[data-view-mode="designer"] #minimal-mode-view {
                                             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                                         </div>
                                         <div class="yy-wf-name">Installation confirmation &amp; documentation</div>
+                                        <span class="yy-wf-num" aria-hidden="true">06</span>
                                     </div>
                                     <div class="yy-wf-desc">Collects post-installation photographs from the dealership for project records, and confirms completion with production and the relevant stakeholders once installation is complete.</div>
                                 </div>
@@ -2803,7 +2994,6 @@ html[data-view-mode="designer"] #minimal-mode-view {
                 <div class="yy-sec-bar reveal-on-scroll">
                     <div class="yy-sec-bar-left">
                         <h2 class="yy-sec-title">Career &amp; Education</h2>
-                        <span class="yy-sec-num">(03)</span>
                     </div>
                 </div>
 
@@ -2903,10 +3093,23 @@ html[data-view-mode="designer"] #minimal-mode-view {
             </section>
 
             <footer class="yy-footer reveal-on-scroll" id="connect-sec" tabindex="-1">
-                <div class="yy-sec-bar">
+                <div class="yy-sec-bar" id="connect-sec-bar">
                     <div class="yy-sec-bar-left">
-                        <h2 class="yy-sec-title">Connect</h2>
-                        <span class="yy-sec-num">(04)</span>
+                        <h2 class="yy-sec-title">
+                            <span class="sr-only">Connect</span>
+                            <span class="connect-roll-window" aria-hidden="true">
+                                <span class="connect-reel" id="connect-reel">
+                                    <span class="connect-roll-item">Connect</span>
+                                    <span class="connect-roll-item is-lang" lang="es">Conectar</span>
+                                    <span class="connect-roll-item is-lang" lang="fr">Échanger</span>
+                                    <span class="connect-roll-item is-lang is-cjk" lang="ko">연결</span>
+                                    <span class="connect-roll-item is-lang is-cjk" lang="zh-Hans">联系</span>
+                                    <span class="connect-roll-item is-lang is-cjk" lang="ja">つながる</span>
+                                    <span class="connect-roll-item is-lang is-cyrillic" lang="ru">Связаться</span>
+                                    <span class="connect-roll-item">Connect</span>
+                                </span>
+                            </span>
+                        </h2>
                     </div>
                 </div>
 
@@ -3148,6 +3351,36 @@ function resolveContactEndpoint() {
 })();
 
 var revealObserver = null;
+var connectRollObserver = null;
+var connectPlayed = false, connectReplays = 0, CONNECT_MAX_REPLAYS = 2;
+
+function initConnectTitleRoll(isReplay) {
+    var reel = document.getElementById('connect-reel');
+    var bar = document.getElementById('connect-sec-bar');
+    if (!reel || !bar || (connectPlayed && !isReplay)) return;
+
+    reel.classList.remove('is-rolling');
+    if (isReplay) void reel.offsetWidth;
+    if (connectRollObserver) {
+        connectRollObserver.disconnect();
+        connectRollObserver = null;
+    }
+    if (prefersReducedMotion() || !('IntersectionObserver' in window)) return;
+
+    connectRollObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                reel.classList.add('is-rolling');
+                connectPlayed = true;
+                connectRollObserver.unobserve(entry.target);
+                connectRollObserver.disconnect();
+                connectRollObserver = null;
+            }
+        });
+    }, { rootMargin: '0px', threshold: 0.15 });
+
+    connectRollObserver.observe(bar);
+}
 
 function markRevealVisible(el, delayMs) {
     if (typeof delayMs === 'number') {
@@ -3207,6 +3440,11 @@ function scrollToDesignerSection(sectionId, event) {
         event.preventDefault();
     }
     closeMobileNav();
+    // Menu tap on Connect restarts the language roll, max twice per page load
+    if (sectionId === 'connect-sec' && connectPlayed && connectReplays < CONNECT_MAX_REPLAYS) {
+        connectReplays++;
+        initConnectTitleRoll(true);
+    }
 
     var targetEl = document.getElementById(sectionId);
     if (!targetEl) return false;
@@ -3277,6 +3515,29 @@ var clearPetalGust = function() {};
         return { fx: fx, fy: fy };
     }
 
+    // Cursor breeze: nearby leaves drift away gently, then settle back
+    var cursor = null;
+    window.addEventListener('pointermove', function(e) {
+        cursor = e.pointerType === 'touch' ? null : { x: e.clientX, y: e.clientY };
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', function() { cursor = null; });
+
+    function applyBreeze(p, dtFactor) {
+        var ox = p.ox || 0, oy = p.oy || 0, R = 140;
+        if (cursor) {
+            var dx = p.x + ox - cursor.x, dy = p.y + oy - cursor.y, d = Math.hypot(dx, dy);
+            if (d > 0 && d < R) {
+                var push = (1 - d / R) * 2.2 * dtFactor;
+                ox += dx / d * push;
+                oy += dy / d * push;
+                p.angle += (dx > 0 ? 1 : -1) * push * 0.02;
+            }
+        }
+        var settle = Math.pow(0.95, dtFactor);
+        p.ox = ox * settle;
+        p.oy = oy * settle;
+    }
+
     function drawOrganicLeaf(p, alpha) {
         var finalAlpha = alpha * p.baseAlpha;
         if (finalAlpha <= 0.005) return;
@@ -3289,7 +3550,7 @@ var clearPetalGust = function() {};
 
         ctx.save();
         ctx.globalAlpha = finalAlpha;
-        ctx.translate(p.x, p.y);
+        ctx.translate(p.x + (p.ox || 0), p.y + (p.oy || 0));
         ctx.rotate(p.angle);
         ctx.transform(1, rollSin * 0.26, rollSin * 0.18, foreshortenY, 0, 0);
 
@@ -3496,6 +3757,7 @@ var clearPetalGust = function() {};
                 if (p.x > width + 28) p.x = -24;
                 if (p.x < -28) p.x = width + 24;
 
+                applyBreeze(p, dtFactor);
                 drawOrganicLeaf(p, 1);
             }
         }
@@ -3596,16 +3858,10 @@ var pendingTransition = null;
 var DESIGNER_HASHES = ['#selected-work', '#about-sec', '#case-study-sec', '#career-sec', '#connect-sec'];
 var LOADER_COPY = {
     designer: {
-        top: '(00) PARITOSH SHARMA — OPENING PORTFOLIO',
-        word: 'Loading',
-        dest: 'VIEW // SELECTED WORK',
-        sub: 'PREPARING CASE STUDIES & PROJECT DETAILS'
+        top: 'OPENING PORTFOLIO'
     },
     minimal: {
-        top: '(00) PARITOSH SHARMA — RETURNING TO CV',
-        word: 'Restoring',
-        dest: 'VIEW // MINIMAL CV',
-        sub: 'RESTORING EXECUTIVE RESUME VIEW'
+        top: 'RETURNING TO CV'
     }
 };
 
@@ -3636,9 +3892,16 @@ function applyModeState(targetMode, targetAnchor) {
 
     if (targetMode === 'designer') {
         initScrollBlurReveals();
+        initConnectTitleRoll();
         startPetals();
         announceModeChange('Selected Work Portfolio loaded');
     } else {
+        if (connectRollObserver) {
+            connectRollObserver.disconnect();
+            connectRollObserver = null;
+        }
+        var connectReel = document.getElementById('connect-reel');
+        if (connectReel) connectReel.classList.remove('is-rolling');
         stopPetals();
         announceModeChange('Minimal Executive CV loaded');
     }
@@ -3730,72 +3993,49 @@ function triggerModeSwitch(targetMode, targetAnchor, skipHistory, triggerEl) {
 
     clearPetalGust();
     var topLeftEl = document.getElementById('loader-top-left');
-    var wordEl = document.getElementById('loader-word');
-    var digitsEl = document.getElementById('loader-digits');
-    var fillEl = document.getElementById('loader-fill');
-    var destEl = document.getElementById('loader-mode-destination');
-    var subEl = document.getElementById('loader-sub-status');
-    if (!loader || !wordEl || !digitsEl || !fillEl) {
+    var nameSvg = document.getElementById('loader-name-svg');
+    if (!loader || !nameSvg) {
         applyModeState(targetMode, targetAnchor);
         return;
     }
     isTransitioning = true;
     var copy = LOADER_COPY[targetMode === 'designer' ? 'designer' : 'minimal'];
-    loader.classList.remove('aqua-gust');
+    loader.classList.remove('aqua-gust', 'is-exiting');
     loader.classList.toggle('glass-return', targetMode !== 'designer');
     if (topLeftEl) topLeftEl.textContent = copy.top;
-    wordEl.textContent = copy.word;
-    if (destEl) destEl.textContent = copy.dest;
-    if (subEl) subEl.textContent = copy.sub;
 
-    digitsEl.textContent = '000';
-    fillEl.style.width = '0%';
-    loader.classList.remove('is-exiting');
+    nameSvg.classList.remove('is-playing');
+    void nameSvg.getBoundingClientRect();
     loader.classList.add('is-active');
+    nameSvg.classList.add('is-playing');
 
-    var duration = 740;
-    var startTime = performance.now();
-
-    function step(now) {
-        var elapsed = now - startTime;
-        var progress = Math.min(elapsed / duration, 1);
-        var eased = 1 - Math.pow(1 - progress, 3);
-        var currentNum = Math.round(eased * 100);
-
-        digitsEl.textContent = String(currentNum).padStart(3, '0');
-        fillEl.style.width = (eased * 100) + '%';
-
-        if (progress < 1) {
-            requestAnimationFrame(step);
-        } else {
-            try {
-                applyModeState(targetMode, targetAnchor);
-            } catch (err) {
-                document.documentElement.setAttribute('data-view-mode', targetMode);
-                syncModeAccessibility(targetMode);
-            }
-
-            setTimeout(function() {
-                loader.classList.add('is-exiting');
-                setTimeout(function() {
-                    loader.classList.remove('is-active', 'is-exiting', 'glass-return');
-                    isTransitioning = false;
-                    var queued = pendingTransition;
-                    pendingTransition = null;
-                    if (queued) {
-                        var activeMode = document.documentElement.getAttribute('data-view-mode');
-                        if (queued.mode !== activeMode) {
-                            triggerModeSwitch(queued.mode, queued.anchor, true);
-                        } else if (queued.mode === 'designer' && queued.anchor && queued.anchor !== 'top') {
-                            scrollToDesignerSection(queued.anchor);
-                        }
-                    }
-                }, 400);
-            }, 90);
+    setTimeout(function() {
+        try {
+            applyModeState(targetMode, targetAnchor);
+        } catch (err) {
+            document.documentElement.setAttribute('data-view-mode', targetMode);
+            syncModeAccessibility(targetMode);
         }
-    }
 
-    requestAnimationFrame(step);
+        setTimeout(function() {
+            loader.classList.add('is-exiting');
+            setTimeout(function() {
+                loader.classList.remove('is-active', 'is-exiting', 'glass-return');
+                nameSvg.classList.remove('is-playing');
+                isTransitioning = false;
+                var queued = pendingTransition;
+                pendingTransition = null;
+                if (queued) {
+                    var activeMode = document.documentElement.getAttribute('data-view-mode');
+                    if (queued.mode !== activeMode) {
+                        triggerModeSwitch(queued.mode, queued.anchor, true);
+                    } else if (queued.mode === 'designer' && queued.anchor && queued.anchor !== 'top') {
+                        scrollToDesignerSection(queued.anchor);
+                    }
+                }
+            }, 400);
+        }, 140);
+    }, 1460);
 }
 
 window.addEventListener('popstate', function(e) {
@@ -3832,6 +4072,7 @@ window.addEventListener('popstate', function(e) {
     syncModeAccessibility(initialMode);
     if (initialMode === 'designer') {
         initScrollBlurReveals();
+        initConnectTitleRoll();
         startPetals();
         var hash = window.location.hash;
         if (hash && hash !== '#selected-work') {
@@ -3874,6 +4115,84 @@ document.addEventListener('keydown', function(e) {
     }
 });
 
+// Natural odometer roll: starts at 000+ and spins smoothly upward to 500+ (once per page load)
+(function initSiteCountRoll() {
+    var el = document.getElementById('sites-count');
+    if (!el || !el.animate || prefersReducedMotion() || !('IntersectionObserver' in window)) return;
+
+    var finalText = el.textContent.trim();
+    var digits = finalText.replace(/\D/g, '');
+    if (!digits.length) return;
+    var suffix = finalText.slice(digits.length);
+    var STEP = 1.08;
+    var TOTAL_MS = 1700;
+
+    // Sequential ascending strips: 0 -> target with extra full rotations on tens & ones
+    var extraRotations = [0, 1, 2];
+    var peakBlurs = [0.6, 1.1, 1.5];
+    var html = '<span class="sr-only">' + finalText + '</span><span aria-hidden="true">';
+
+    for (var i = 0; i < digits.length; i++) {
+        var targetNum = parseInt(digits[i], 10);
+        var rotations = extraRotations[i] || 0;
+        var totalSteps = targetNum + rotations * 10;
+        if (totalSteps === 0) totalSteps = 10;
+        var cells = [];
+        for (var s = 0; s <= totalSteps; s++) {
+            cells.push(String(s % 10));
+        }
+        html += '<span class="yy-reel"><span class="yy-reel-strip"><span>' + cells.join('</span><span>') + '</span></span></span>';
+    }
+    el.innerHTML = html + suffix + '</span>';
+    el.classList.add('is-rolling-ready');
+
+    var observer = new IntersectionObserver(function(entries) {
+        if (!entries.some(function(e) { return e.isIntersecting; })) return;
+        observer.disconnect();
+        var designerView = document.getElementById('designer-mode-view');
+        var baseDelay = (designerView && designerView.classList.contains('gust-in')) ? 900 : 280;
+
+        var colorAnim = el.animate([
+            { color: '#85CED1' },
+            { color: '#2C6A5B', offset: 0.52 },
+            { color: '#090D16' }
+        ], { duration: TOTAL_MS, delay: baseDelay, fill: 'forwards', easing: 'ease-in-out' });
+
+        el.querySelectorAll('.yy-reel-strip').forEach(function(strip, i, all) {
+            var endY = -(strip.children.length - 1) * STEP;
+            var blurPx = peakBlurs[i] || 1.2;
+
+            var spin = strip.animate([
+                { transform: 'translateY(0)' },
+                { transform: 'translateY(' + endY.toFixed(2) + 'em)' }
+            ], {
+                duration: TOTAL_MS,
+                delay: baseDelay,
+                fill: 'forwards',
+                easing: 'cubic-bezier(0.28, 0.06, 0.18, 1)'
+            });
+
+            strip.animate([
+                { filter: 'blur(0px)' },
+                { filter: 'blur(' + blurPx + 'px)', offset: 0.28 },
+                { filter: 'blur(' + (blurPx * 0.45).toFixed(2) + 'px)', offset: 0.62 },
+                { filter: 'blur(0px)', offset: 0.86 },
+                { filter: 'blur(0px)' }
+            ], { duration: TOTAL_MS, delay: baseDelay, fill: 'forwards' });
+
+            if (i === all.length - 1) {
+                spin.onfinish = function() {
+                    el.classList.remove('is-rolling-ready');
+                    el.classList.add('is-settled');
+                    colorAnim.cancel();
+                    el.textContent = finalText;
+                };
+            }
+        });
+    }, { threshold: 0.5 });
+    observer.observe(el);
+})();
+
 (function initProtectedHoldZoom() {
     var slots = document.querySelectorAll('.fl-hold-target');
     if (!slots.length) return;
@@ -3895,26 +4214,60 @@ document.addEventListener('keydown', function(e) {
     document.body.appendChild(backdrop);
     document.body.appendChild(dialogWrap);
 
-    var timer = null, sx = 0, sy = 0, open = false;
+    var timer = null, cleanupTimer = null;
+    var sx = 0, sy = 0, scrollStartY = 0, open = false;
     var openMode = null, activeSlot = null;
-    var prevBodyOverflow = '';
-    var HOLD = 220, DRIFT = 12;
+    var prevBodyOverflow = '', prevBodyPaddingRight = '', bodyLocked = false;
+    var TOUCH_HOLD = 160, DRIFT = 16, CLEANUP_MS = 540;
+
+    function clearCleanupTimer() {
+        if (cleanupTimer) { clearTimeout(cleanupTimer); cleanupTimer = null; }
+    }
+
+    function lockBody() {
+        if (bodyLocked) return;
+        // With a visible scrollbar, locking would shift the header, so block the wheel instead
+        if (window.innerWidth > document.documentElement.clientWidth) return;
+        prevBodyOverflow = document.body.style.overflow;
+        prevBodyPaddingRight = document.body.style.paddingRight;
+        var sbw = window.innerWidth - document.documentElement.clientWidth;
+        if (sbw > 0) {
+            document.body.style.paddingRight = sbw + 'px';
+        }
+        document.body.style.overflow = 'hidden';
+        bodyLocked = true;
+    }
+
+    function unlockBody() {
+        if (!bodyLocked) return;
+        document.body.style.overflow = prevBodyOverflow;
+        document.body.style.paddingRight = prevBodyPaddingRight;
+        bodyLocked = false;
+    }
 
     function show(src, slot, mode, altText) {
+        clearCleanupTimer();
+
         if (activeSlot && activeSlot !== slot) {
             activeSlot.setAttribute('aria-expanded', 'false');
         }
+
+        var wasHidden = dialogWrap.hidden;
         dialogWrap.hidden = false;
         dialogWrap.removeAttribute('aria-hidden');
         preview.src = src;
         preview.alt = altText || '';
         dialogWrap.setAttribute('aria-label', (altText || 'Enlarged illustration preview') + '. Press Escape to close.');
+
+        if (wasHidden) {
+            void backdrop.offsetWidth;
+            void preview.offsetWidth;
+        }
+
         backdrop.classList.add('fl-active');
         preview.classList.add('fl-active');
-        if (!open) {
-            prevBodyOverflow = document.body.style.overflow;
-            document.body.style.overflow = 'hidden';
-        }
+        lockBody();
+
         open = true;
         openMode = mode;
         activeSlot = slot || null;
@@ -3928,19 +4281,32 @@ document.addEventListener('keydown', function(e) {
 
     function hide(restoreFocus) {
         if (!open) return;
+        clearCleanupTimer();
+
         var slotToFocus = (restoreFocus && openMode === 'keyboard') ? activeSlot : null;
         backdrop.classList.remove('fl-active');
         preview.classList.remove('fl-active');
         dialogWrap.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = prevBodyOverflow;
+        unlockBody();
+
         if (activeSlot) {
             activeSlot.setAttribute('aria-expanded', 'false');
         }
+
         open = false;
         openMode = null;
         activeSlot = null;
-        setTimeout(function() { if (!open) { preview.src = ''; dialogWrap.hidden = true; } }, 280);
-        if (slotToFocus && slotToFocus.focus) {
+
+        var waitMs = prefersReducedMotion() ? 0 : CLEANUP_MS;
+        cleanupTimer = setTimeout(function() {
+            cleanupTimer = null;
+            if (!open) {
+                preview.removeAttribute('src');
+                dialogWrap.hidden = true;
+            }
+        }, waitMs);
+
+        if (restoreFocus && slotToFocus && slotToFocus.focus) {
             slotToFocus.focus({ preventScroll: true });
         }
     }
@@ -3949,10 +4315,26 @@ document.addEventListener('keydown', function(e) {
         if (timer) { clearTimeout(timer); timer = null; }
     }
 
-    window.addEventListener('pointerup', function() { cancel(); if (open && openMode === 'pointer') hide(false); });
-    window.addEventListener('pointercancel', function() { cancel(); if (open && openMode === 'pointer') hide(false); });
-    window.addEventListener('blur', function() { cancel(); if (open) hide(false); });
-    window.addEventListener('scroll', function() { cancel(); if (open) hide(false); }, { passive: true });
+    window.addEventListener('pointerup', function() {
+        cancel();
+        if (open && openMode === 'pointer') hide(false);
+    });
+    window.addEventListener('pointercancel', function() {
+        cancel();
+        if (open && openMode === 'pointer') hide(false);
+    });
+    window.addEventListener('blur', function() {
+        cancel();
+        if (open) hide(false);
+    });
+    window.addEventListener('scroll', function() {
+        if (timer && Math.abs(window.scrollY - scrollStartY) > 8) {
+            cancel();
+        }
+        if (open && openMode === 'keyboard') {
+            hide(false);
+        }
+    }, { passive: true });
     document.addEventListener('visibilitychange', function() {
         if (document.hidden) { cancel(); if (open) hide(false); }
     });
@@ -3966,9 +4348,15 @@ document.addEventListener('keydown', function(e) {
             dialogWrap.focus({ preventScroll: true });
         }
     });
+    // Keep a held preview open when the finger moves
+    function holdStill(e) {
+        if (open && openMode === 'pointer' && e.cancelable) e.preventDefault();
+    }
+    slots.forEach(function(el) { el.addEventListener('touchmove', holdStill, { passive: false }); });
+    backdrop.addEventListener('wheel', function(e) { e.preventDefault(); }, { passive: false });
     backdrop.addEventListener('click', function() {
         cancel();
-        if (open) hide(true);
+        if (open && openMode === 'keyboard') hide(true);
     });
     backdrop.addEventListener('contextmenu', function(e) { e.preventDefault(); });
 
@@ -3979,12 +4367,19 @@ document.addEventListener('keydown', function(e) {
         slot.addEventListener('pointerdown', function(e) {
             if (e.button && e.button !== 0) return;
             cancel();
+            var src = img.currentSrc || img.src;
+            if (e.pointerType !== 'touch') {
+                e.preventDefault();
+                show(src, slot, 'pointer', img.alt);
+                return;
+            }
             sx = e.clientX;
             sy = e.clientY;
+            scrollStartY = window.scrollY;
             timer = setTimeout(function() {
                 timer = null;
                 show(img.currentSrc || img.src, slot, 'pointer', img.alt);
-            }, HOLD);
+            }, TOUCH_HOLD);
         });
 
         slot.addEventListener('pointermove', function(e) {
@@ -3993,7 +4388,9 @@ document.addEventListener('keydown', function(e) {
             if (dx * dx + dy * dy > DRIFT * DRIFT) cancel();
         });
 
-        slot.addEventListener('pointerleave', function() { cancel(); if (open && openMode === 'pointer') hide(false); });
+        slot.addEventListener('pointerleave', function() {
+            cancel();
+        });
         slot.addEventListener('contextmenu', function(e) { e.preventDefault(); });
 
         slot.addEventListener('keydown', function(e) {
@@ -4011,7 +4408,6 @@ document.addEventListener('keydown', function(e) {
 
         slot.addEventListener('blur', function() {
             cancel();
-            if (open && openMode === 'pointer') hide(false);
         });
     });
 })();
