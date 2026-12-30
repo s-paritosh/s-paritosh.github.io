@@ -5,5 +5,5 @@
 Work across visual design, systems, and illustration.
 
 <a href="https://s-paritosh.github.io/">
-  <img src="assets/site-link.svg" alt="s-paritosh.github.io" width="224" />
+  <img src="assets/site-link.svg?v=2" alt="s-paritosh.github.io" width="206" />
 </a>
