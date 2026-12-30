@@ -1,9 +1,7 @@
-<a href="https://s-paritosh.github.io">
-  <img src="./assets/readme-header.svg" alt="Paritosh Sharma" width="400" />
+<a href="https://s-paritosh.github.io/">
+  <img src="assets/readme-header.svg" alt="Paritosh Sharma" width="400" />
 </a>
 
-This repository hosts my personal portfolio website.
+Work across visual design, systems, and illustration.
 
-## Live Website
-
-🌐 https://s-paritosh.github.io
+[s-paritosh.github.io ↗](https://s-paritosh.github.io/)
