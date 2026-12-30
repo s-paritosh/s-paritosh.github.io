@@ -1,7 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 62" width="420" height="62" role="img" aria-label="Paritosh Sharma">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 70" width="420" height="70" role="img" aria-label="Paritosh Sharma">
   <style>
     .reel {
-      animation: continuousRoll 1.9s forwards;
+      animation:
+        rollMove 1.75s forwards,
+        rollBlur 1.75s ease-in-out forwards;
     }
 
     .script {
@@ -14,22 +16,22 @@
 
     .hi {
       font-family: "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", sans-serif;
-      font-size: 30px;
+      font-size: 35px;
     }
     .jp {
       font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans JP", sans-serif;
-      font-size: 26px;
+      font-size: 30px;
       letter-spacing: 0.02em;
     }
     .ko {
       font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
-      font-size: 28px;
+      font-size: 32px;
       letter-spacing: 0.02em;
     }
 
     .en {
       font-family: "Instrument Serif", "Didot", "Bodoni MT", "Times New Roman", Georgia, serif;
-      font-size: 38px;
+      font-size: 44px;
       font-weight: 400;
       letter-spacing: -0.015em;
       fill: #090D16;
@@ -41,14 +43,15 @@
 
     .hairline {
       stroke: #235D6C;
-      stroke-opacity: 0.22;
-      stroke-width: 1;
-      stroke-dasharray: 356;
-      stroke-dashoffset: 356;
-      animation: drawRule 0.75s cubic-bezier(0.16, 1, 0.3, 1) 1.15s forwards;
+      stroke-opacity: 0.28;
+      stroke-width: 1.1;
+      opacity: 0;
+      stroke-dasharray: 284;
+      stroke-dashoffset: 284;
+      animation: drawRule 0.45s cubic-bezier(0.16, 1, 0.3, 1) 1.55s forwards;
     }
 
-    @keyframes continuousRoll {
+    @keyframes rollMove {
       0% {
         transform: translateY(0px);
         animation-timing-function: linear;
@@ -58,24 +61,32 @@
         animation-timing-function: cubic-bezier(0.55, 0.05, 0.15, 1);
       }
       100% {
-        transform: translateY(-168px);
+        transform: translateY(-192px);
       }
     }
 
+    @keyframes rollBlur {
+      0%, 12%   { filter: blur(0px); }
+      42%       { filter: blur(2.2px); }
+      72%       { filter: blur(0.8px); }
+      90%, 100% { filter: blur(0px); }
+    }
+
     @keyframes drawRule {
-      to { stroke-dashoffset: 0; }
+      0%   { opacity: 1; stroke-dashoffset: 284; }
+      100% { opacity: 1; stroke-dashoffset: 0; }
     }
 
     @media (prefers-color-scheme: dark) {
       .script, .script-surname { fill: #85CED1; }
       .en { fill: #E6EDF3; }
       .en-surname { fill: #85CED1; }
-      .hairline { stroke: #85CED1; stroke-opacity: 0.28; }
+      .hairline { stroke: #85CED1; stroke-opacity: 0.32; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .reel { animation: none; transform: translateY(-168px); }
-      .hairline { animation: none; stroke-dashoffset: 0; }
+      .reel { animation: none; transform: translateY(-192px); filter: none; }
+      .hairline { animation: none; opacity: 1; stroke-dashoffset: 0; }
     }
   </style>
 
@@ -87,18 +98,18 @@
       <stop offset="100%" stop-color="#000" />
     </linearGradient>
     <mask id="roll-stage">
-      <rect x="0" y="0" width="420" height="54" fill="url(#fade-v)" />
+      <rect x="0" y="0" width="420" height="60" fill="url(#fade-v)" />
     </mask>
   </defs>
 
   <g mask="url(#roll-stage)">
     <g class="reel">
-      <text x="2" y="38" class="script hi">पारितोष <tspan class="script-surname">शर्मा</tspan></text>
-      <text x="2" y="93" class="script jp">パリトシュ <tspan class="script-surname">シャルマ</tspan></text>
-      <text x="2" y="149" class="script ko">파리토시 <tspan class="script-surname">샤르마</tspan></text>
-      <text x="2" y="207" class="en">Paritosh<tspan dx="10" class="en-surname">Sharma</tspan></text>
+      <text x="2" y="43" class="script hi">पारितोष <tspan class="script-surname">शर्मा</tspan></text>
+      <text x="2" y="107" class="script jp">パリトシュ <tspan class="script-surname">シャルマ</tspan></text>
+      <text x="2" y="171" class="script ko">파리토시 <tspan class="script-surname">샤르마</tspan></text>
+      <text x="2" y="237" class="en">Paritosh<tspan dx="10" class="en-surname">Sharma</tspan></text>
     </g>
   </g>
 
-  <line x1="2" y1="57" x2="358" y2="57" class="hairline" />
+  <line x1="2" y1="58" x2="286" y2="58" class="hairline" />
 </svg>
