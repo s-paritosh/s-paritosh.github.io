@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 40" width="212" height="40" role="img" aria-label="Visit s-paritosh.github.io">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 206 36" width="206" height="36" role="img" aria-label="Visit s-paritosh.github.io">
   <style>
     .pill {
       fill: url(#bg-light);
       stroke: #235D6C;
-      stroke-opacity: 0.55;
+      stroke-opacity: 0.42;
       stroke-width: 1;
     }
     .inner-rim {
@@ -13,36 +13,32 @@
     }
     .sheen {
       fill: url(#sheen-light);
-      transform: translateX(-90px) skewX(-22deg);
+      transform: translateX(-85px) skewX(-22deg);
       animation: glassSweep 4s cubic-bezier(0.19, 1, 0.22, 1) infinite;
     }
     .label {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
       font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.04em;
-      fill: #235D6C;
-    }
-    .arrow {
-      font-size: 12.5px;
+      letter-spacing: 0.03em;
       fill: #235D6C;
     }
 
     @keyframes glassSweep {
-      0%   { transform: translateX(-90px) skewX(-22deg); }
-      40%  { transform: translateX(290px) skewX(-22deg); }
-      100% { transform: translateX(290px) skewX(-22deg); }
+      0%   { transform: translateX(-85px) skewX(-22deg); }
+      40%  { transform: translateX(285px) skewX(-22deg); }
+      100% { transform: translateX(285px) skewX(-22deg); }
     }
 
     @media (prefers-color-scheme: dark) {
       .pill {
         fill: url(#bg-dark);
         stroke: #85CED1;
-        stroke-opacity: 0.42;
+        stroke-opacity: 0.38;
       }
       .inner-rim { stroke: url(#rim-dark); }
       .sheen { fill: url(#sheen-dark); }
-      .label, .arrow { fill: #85CED1; }
+      .label { fill: #85CED1; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -52,8 +48,8 @@
 
   <defs>
     <linearGradient id="bg-light" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.94" />
-      <stop offset="52%" stop-color="#E6F0EC" stop-opacity="0.78" />
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96" />
+      <stop offset="52%" stop-color="#E6F0EC" stop-opacity="0.72" />
       <stop offset="100%" stop-color="#E5EFF5" stop-opacity="0.92" />
     </linearGradient>
 
@@ -69,13 +65,13 @@
     </linearGradient>
 
     <linearGradient id="rim-dark" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#85CED1" stop-opacity="0.28" />
+      <stop offset="0%" stop-color="#85CED1" stop-opacity="0.25" />
       <stop offset="100%" stop-color="#85CED1" stop-opacity="0" />
     </linearGradient>
 
     <linearGradient id="sheen-light" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
-      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.82" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.85" />
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
     </linearGradient>
 
@@ -86,16 +82,16 @@
     </linearGradient>
 
     <clipPath id="pill-clip">
-      <rect x="1.5" y="1.5" width="209" height="37" rx="18.5" />
+      <rect x="1.25" y="1.25" width="203.5" height="33.5" rx="16.75" />
     </clipPath>
   </defs>
 
-  <rect class="pill" x="1" y="1" width="210" height="38" rx="19" />
-  <rect class="inner-rim" x="2" y="2" width="208" height="36" rx="18" />
+  <rect class="pill" x="0.75" y="0.75" width="204.5" height="34.5" rx="17.25" />
+  <rect class="inner-rim" x="1.75" y="1.75" width="202.5" height="32.5" rx="16.25" />
 
   <g clip-path="url(#pill-clip)">
-    <rect class="sheen" x="0" y="0" width="70" height="40" />
+    <rect class="sheen" x="0" y="0" width="66" height="36" />
   </g>
 
-  <text class="label" x="106" y="24" text-anchor="middle">s-paritosh.github.io<tspan class="arrow" dx="6">↗</tspan></text>
+  <text class="label" x="103" y="22" text-anchor="middle">s-paritosh.github.io<tspan dx="6">↗</tspan></text>
 </svg>
