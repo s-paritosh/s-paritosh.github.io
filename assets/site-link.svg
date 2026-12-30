@@ -1,13 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 60" width="230" height="60" role="img" aria-label="Visit s-paritosh.github.io">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 40" width="212" height="40" role="img" aria-label="Visit s-paritosh.github.io">
   <style>
     .pill {
       fill: url(#bg-light);
       stroke: #235D6C;
-      stroke-opacity: 0.72;
-      stroke-width: 1.1;
-      filter:
-        drop-shadow(0 4px 10px rgba(35, 93, 108, 0.14))
-        drop-shadow(0 0 7px rgba(133, 206, 209, 0.34));
+      stroke-opacity: 0.55;
+      stroke-width: 1;
     }
     .inner-rim {
       fill: none;
@@ -17,7 +14,7 @@
     .sheen {
       fill: url(#sheen-light);
       transform: translateX(-90px) skewX(-22deg);
-      animation: glassSweep 4.2s cubic-bezier(0.19, 1, 0.22, 1) infinite;
+      animation: glassSweep 4s cubic-bezier(0.19, 1, 0.22, 1) infinite;
     }
     .label {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -33,18 +30,15 @@
 
     @keyframes glassSweep {
       0%   { transform: translateX(-90px) skewX(-22deg); }
-      38%  { transform: translateX(300px) skewX(-22deg); }
-      100% { transform: translateX(300px) skewX(-22deg); }
+      40%  { transform: translateX(290px) skewX(-22deg); }
+      100% { transform: translateX(290px) skewX(-22deg); }
     }
 
     @media (prefers-color-scheme: dark) {
       .pill {
         fill: url(#bg-dark);
         stroke: #85CED1;
-        stroke-opacity: 0.55;
-        filter:
-          drop-shadow(0 4px 12px rgba(133, 206, 209, 0.18))
-          drop-shadow(0 0 6px rgba(133, 206, 209, 0.22));
+        stroke-opacity: 0.42;
       }
       .inner-rim { stroke: url(#rim-dark); }
       .sheen { fill: url(#sheen-dark); }
@@ -58,9 +52,9 @@
 
   <defs>
     <linearGradient id="bg-light" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96" />
-      <stop offset="52%" stop-color="#E6F0EC" stop-opacity="0.82" />
-      <stop offset="100%" stop-color="#E5EFF5" stop-opacity="0.94" />
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.94" />
+      <stop offset="52%" stop-color="#E6F0EC" stop-opacity="0.78" />
+      <stop offset="100%" stop-color="#E5EFF5" stop-opacity="0.92" />
     </linearGradient>
 
     <linearGradient id="bg-dark" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -75,33 +69,33 @@
     </linearGradient>
 
     <linearGradient id="rim-dark" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#85CED1" stop-opacity="0.32" />
+      <stop offset="0%" stop-color="#85CED1" stop-opacity="0.28" />
       <stop offset="100%" stop-color="#85CED1" stop-opacity="0" />
     </linearGradient>
 
     <linearGradient id="sheen-light" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
-      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.72" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.82" />
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
     </linearGradient>
 
     <linearGradient id="sheen-dark" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#85CED1" stop-opacity="0" />
-      <stop offset="50%" stop-color="#85CED1" stop-opacity="0.22" />
+      <stop offset="50%" stop-color="#85CED1" stop-opacity="0.24" />
       <stop offset="100%" stop-color="#85CED1" stop-opacity="0" />
     </linearGradient>
 
     <clipPath id="pill-clip">
-      <rect x="10" y="9" width="210" height="38" rx="19" />
+      <rect x="1.5" y="1.5" width="209" height="37" rx="18.5" />
     </clipPath>
   </defs>
 
-  <rect class="pill" x="10" y="9" width="210" height="38" rx="19" />
-  <rect class="inner-rim" x="11" y="10" width="208" height="36" rx="18" />
+  <rect class="pill" x="1" y="1" width="210" height="38" rx="19" />
+  <rect class="inner-rim" x="2" y="2" width="208" height="36" rx="18" />
 
   <g clip-path="url(#pill-clip)">
-    <rect class="sheen" x="0" y="4" width="68" height="48" />
+    <rect class="sheen" x="0" y="0" width="70" height="40" />
   </g>
 
-  <text class="label" x="115" y="32" text-anchor="middle">s-paritosh.github.io<tspan class="arrow" dx="6">↗</tspan></text>
+  <text class="label" x="106" y="24" text-anchor="middle">s-paritosh.github.io<tspan class="arrow" dx="6">↗</tspan></text>
 </svg>
