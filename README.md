@@ -1,5 +1,5 @@
 <a href="https://s-paritosh.github.io/">
-  <img src="assets/readme-header.svg" alt="Paritosh Sharma" width="400" />
+  <img src="assets/readme-header.svg?v=2" alt="Paritosh Sharma" width="400" />
 </a>
 
 Work across visual design, systems, and illustration.
