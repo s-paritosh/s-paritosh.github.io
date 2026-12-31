@@ -338,7 +338,7 @@ html.js .reveal-on-scroll.reveal-done {
     opacity: 0;
     visibility: visible;
     pointer-events: all;
-    animation: aquaGustVeil 1850ms cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+    animation: aquaGustVeil 1700ms cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
 }
 
 @keyframes aquaGustVeil {
@@ -349,12 +349,12 @@ html.js .reveal-on-scroll.reveal-done {
 }
 
 #minimal-mode-view.gust-out {
-    animation: cvGustOut 780ms cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+    animation: cvGustOut 720ms cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
     will-change: filter, opacity;
 }
 
 #designer-mode-view.gust-in {
-    animation: designerGustIn 1080ms var(--ease-curve) forwards;
+    animation: designerGustIn 1000ms var(--ease-curve) forwards;
     will-change: filter, opacity, transform;
 }
 
@@ -834,7 +834,7 @@ html[data-view-mode="designer"] #minimal-mode-view {
     transition: transform var(--transition-base);
 }
 
-.cv section:last-of-type {
+.cv .two-column section:last-of-type {
     margin-bottom: 0;
 }
 
@@ -1271,23 +1271,29 @@ html[data-view-mode="designer"] #minimal-mode-view {
 }
 
 .yy-mobile-drawer {
+    /* Floats under the header, so opening or closing never shifts the page */
+    position: absolute;
+    top: calc(100% + 1px);
+    left: 0;
+    right: 0;
     max-height: 0;
     overflow: hidden;
-    background: rgba(244, 247, 245, 0.96);
-    backdrop-filter: blur(20px);
+    background: #F4F7F5;
     border-bottom: 1px solid transparent;
     padding: 0 clamp(16px, 4vw, 44px);
     opacity: 0;
     filter: blur(6px);
     transform: translateY(-6px);
     pointer-events: none;
+    /* Closing */
     transition:
-        max-height 0.5s var(--ease-curve),
-        padding 0.5s var(--ease-curve),
-        border-color 0.5s var(--ease-curve),
-        opacity 0.4s var(--ease-curve),
-        filter 0.4s var(--ease-curve),
-        transform 0.45s var(--ease-curve);
+        max-height 0.7s cubic-bezier(0.33, 1, 0.68, 1),
+        padding 0.7s cubic-bezier(0.33, 1, 0.68, 1),
+        border-color 0.7s ease,
+        box-shadow 0.7s ease,
+        opacity 0.6s ease-in-out,
+        filter 0.6s ease-in-out,
+        transform 0.7s cubic-bezier(0.33, 1, 0.68, 1);
 }
 
 .yy-mobile-drawer.is-open {
@@ -1298,6 +1304,16 @@ html[data-view-mode="designer"] #minimal-mode-view {
     filter: blur(0);
     transform: translateY(0);
     pointer-events: auto;
+    box-shadow: 0 18px 32px -14px rgba(20, 45, 55, 0.22);
+    /* Opening */
+    transition:
+        max-height 0.5s var(--ease-curve),
+        padding 0.5s var(--ease-curve),
+        border-color 0.5s var(--ease-curve),
+        box-shadow 0.5s var(--ease-curve),
+        opacity 0.4s var(--ease-curve),
+        filter 0.4s var(--ease-curve),
+        transform 0.45s var(--ease-curve);
 }
 
 .yy-mobile-nav-grid {
@@ -1323,12 +1339,14 @@ html[data-view-mode="designer"] #minimal-mode-view {
     gap: 8px;
     opacity: 0;
     transform: translateY(8px);
-    transition: opacity 0.35s var(--ease-curve), transform 0.35s var(--ease-curve);
+    /* Closing: fade with the panel */
+    transition: opacity 0.55s ease-in-out, transform 0.7s cubic-bezier(0.33, 1, 0.68, 1);
 }
 
 .yy-mobile-drawer.is-open .yy-mobile-nav-grid a {
     opacity: 1;
     transform: translateY(0);
+    transition: opacity 0.35s var(--ease-curve), transform 0.35s var(--ease-curve);
 }
 
 .yy-mobile-drawer.is-open .yy-mobile-nav-grid a:nth-child(1) { transition-delay: 0.08s; }
@@ -3681,8 +3699,8 @@ var clearPetalGust = function() {};
 
             gustPetals.push({
                 age: 0,
-                delay: Math.random() * 540,
-                life: 1380 + Math.random() * 680,
+                delay: Math.random() * 360,
+                life: 1000 + Math.random() * 340,
                 x: x,
                 y: y,
                 vx: vx,
@@ -3765,7 +3783,9 @@ var clearPetalGust = function() {};
         var aliveGust = 0;
         for (var j = 0; j < gustPetals.length; j++) {
             var g = gustPetals[j];
-            g.age += dtMs;
+            // Clock time, so slow frames can't stretch the gust past the transition
+            if (g.born === undefined) g.born = timestamp;
+            g.age = timestamp - g.born;
             if (g.age < g.delay) {
                 aliveGust++;
                 continue;
@@ -3986,8 +4006,8 @@ function triggerModeSwitch(targetMode, targetAnchor, skipHistory, triggerEl) {
                         scrollToDesignerSection(queued.anchor);
                     }
                 }
-            }, 1110);
-        }, 740);
+            }, 1020);
+        }, 680);
         return;
     }
 
@@ -3999,7 +4019,8 @@ function triggerModeSwitch(targetMode, targetAnchor, skipHistory, triggerEl) {
         return;
     }
     isTransitioning = true;
-    var copy = LOADER_COPY[targetMode === 'designer' ? 'designer' : 'minimal'];
+    var intoWork = targetMode === 'designer'; // 1.7s into Selected Work, 2s back to the CV
+    var copy = LOADER_COPY[intoWork ? 'designer' : 'minimal'];
     loader.classList.remove('aqua-gust', 'is-exiting');
     loader.classList.toggle('glass-return', targetMode !== 'designer');
     if (topLeftEl) topLeftEl.textContent = copy.top;
@@ -4033,9 +4054,9 @@ function triggerModeSwitch(targetMode, targetAnchor, skipHistory, triggerEl) {
                         scrollToDesignerSection(queued.anchor);
                     }
                 }
-            }, 400);
-        }, 140);
-    }, 1460);
+            }, intoWork ? 340 : 400);
+        }, intoWork ? 60 : 140);
+    }, intoWork ? 1300 : 1460);
 }
 
 window.addEventListener('popstate', function(e) {
@@ -4090,11 +4111,17 @@ window.addEventListener('popstate', function(e) {
     }
 })();
 
+var menuOpenedAtY = 0;
 function setMobileNavOpen(open, returnFocus) {
     var drawer = document.getElementById('yy-mobile-drawer');
     var btn = document.getElementById('yy-mobile-btn');
     var icon = document.getElementById('yy-mobile-icon');
     if (!drawer || !btn) return;
+    if (open) {
+        // Stop a glide that is still running, so it doesn't close the menu straight away
+        window.scrollTo({ top: window.scrollY, behavior: 'instant' });
+        menuOpenedAtY = window.scrollY;
+    }
     drawer.classList.toggle('is-open', open);
     drawer.inert = !open;
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -4108,6 +4135,33 @@ function toggleMobileNav() {
 function closeMobileNav(returnFocus) {
     var drawer = document.getElementById('yy-mobile-drawer');
     if (drawer && drawer.classList.contains('is-open')) setMobileNavOpen(false, returnFocus);
+}
+// Phone/tablet menu closes itself on scroll or on a tap outside the header
+window.addEventListener('scroll', function() {
+    if (Math.abs(window.scrollY - menuOpenedAtY) <= 10) return;
+    var drawer = document.getElementById('yy-mobile-drawer');
+    closeMobileNav(!!drawer && drawer.contains(document.activeElement));
+}, { passive: true });
+document.addEventListener('pointerdown', function(e) {
+    if (e.target.closest && !e.target.closest('.yy-header')) closeMobileNav();
+});
+// Widening past the phone breakpoint closes the phone menu
+var phoneNavQuery = window.matchMedia('(max-width: 860px)');
+if (phoneNavQuery.addEventListener) {
+    phoneNavQuery.addEventListener('change', function(e) {
+        if (!e.matches) closeMobileNav();
+    });
+}
+// Skip link moves focus without changing the URL (a new #hash here would switch views)
+var skipToMain = document.getElementById('skip-to-main');
+if (skipToMain) {
+    skipToMain.addEventListener('click', function(e) {
+        var target = document.getElementById((skipToMain.getAttribute('href') || '').slice(1));
+        if (!target) return;
+        e.preventDefault();
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({ block: 'start' });
+    });
 }
 document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
