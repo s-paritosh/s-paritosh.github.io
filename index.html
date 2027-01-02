@@ -1938,12 +1938,9 @@ html[data-view-mode="designer"] #minimal-mode-view {
     }
 }
 
-.yy-hero-showcase:focus-within .img-cap {
-    opacity: 1;
-}
-
 @media (hover: hover) and (pointer: fine) {
-    .yy-hero-showcase:hover .img-cap {
+    .yy-hero-showcase:hover .img-cap,
+    .yy-hero-showcase:focus-within .img-cap {
         opacity: 1;
     }
 }
@@ -2601,7 +2598,7 @@ html[data-view-mode="designer"] #minimal-mode-view {
             <section data-nosnippet>
                 <h2 class="section-title">Profile</h2>
                 <div class="profile">
-                    I'm a Project &amp; Design Executive supporting a pan-India corporate identity rollout across 500+ dealership sites. My work includes adapting approved brand guidelines to site-specific dimensions, structural conditions and regional language requirements, coordinating dealer, territory and Head Office reviews, and maintaining project trackers through production hand-offs, dispatch and post-installation documentation. I bring a background in Business Administration alongside practical design and production experience.
+                    I combine visual design, hands-on artwork development and project coordination, translating briefs and brand guidelines into site-specific, production-ready artwork. My experience spans automotive dealership branding and pan-India corporate identity rollouts, covering creative development, design approvals, stakeholder coordination, project documentation and production handovers.
                 </div>
             </section>
 
@@ -2743,7 +2740,7 @@ html[data-view-mode="designer"] #minimal-mode-view {
             <section class="yy-section reveal-on-scroll" id="about-sec" tabindex="-1">
                 <div class="yy-sec-bar">
                     <div class="yy-sec-bar-left">
-                        <span class="yy-sec-title">Selected Work</span>
+                        <h1 class="yy-sec-title">Selected Work</h1>
                     </div>
                 </div>
 
@@ -3301,20 +3298,10 @@ function resolveContactEndpoint() {
 }
 
 (function initEmailShield() {
+    // The link opens natively and at once; the burst is only decoration
     document.querySelectorAll('[data-email-trigger="1"]').forEach(function(el) {
-        el.addEventListener('click', function(e) {
-            if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
-                return;
-            }
-            if (prefersReducedMotion()) {
-                return;
-            }
-            e.preventDefault();
-            var targetHref = el.getAttribute('href') || CONTACT_MAILTO;
+        el.addEventListener('click', function() {
             burstParticles(el);
-            setTimeout(function() {
-                window.location.href = targetHref;
-            }, 520);
         });
     });
 })();
